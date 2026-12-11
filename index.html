@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080301">
+<link rel="icon" href="data:,">
+<title>KILN FC-1, rendered in Blender</title>
+<meta name="description" content="KILN FC-1 is a concept for a rugged portable computer with a gas plasma screen. 209 frames rendered in Blender Cycles, scrubbed by scrolling. No product exists.">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>#status{display:none!important}</style></noscript>
+<style>
+/*
+  Design system
+  Density: roomy, one idea per screen. Body 17px on 1.6.
+  Spacing scale: 4 / 8 / 16 / 24 / 48 / 96.
+  Type steps: 13 / 17 / 22 / 44 / display clamp(64, 10vw, 168). One superfamily: Barlow Condensed for display, Barlow for text.
+  Single accent: #F9824A. #FF6600 appears only as the hover state of the primary action.
+  Single primary action: "Take it apart", which scrolls to the teardown.
+  Immersive breaks (allowed by the brief), each with a reason:
+   1. Text sits over the moving render instead of a flat panel, because the machine is the page.
+   2. Copy swaps sides between chapters, so the machine can cross the screen without being covered.
+*/
+:root{
+  --ground:#080301; --panel:#1A0800; --fill:#632A00;
+  --accent:#F9824A; --hot:#FF6600;
+  --ink:#F3E6D6; --ink-2:#C2A78D; --line:rgba(249,130,74,.32);
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:48px; --s6:96px;
+  --t13:13px; --t17:17px; --t22:22px; --t44:44px; --display:clamp(64px,10vw,168px);
+  --gutter:clamp(16px,6vw,96px);
+  --display-font:"Barlow Condensed","Arial Narrow",sans-serif;
+  --text-font:"Barlow",system-ui,sans-serif;
+}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/barlow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/barlow-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+
+*{box-sizing:border-box}
+html{background:var(--ground);color:var(--ink);font-family:var(--text-font);font-size:var(--t17);line-height:1.6;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+
+/* stage: a poster image first, the canvas once frames decode */
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:var(--ground)}
+.poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;display:block}
+.ready .poster{display:none}
+html:not(.js) #stage{display:none}
+#mk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+#mk polygon{fill:rgba(249,130,74,.07);stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+#mk .tag rect{fill:var(--panel);stroke:var(--accent);stroke-width:1}
+#mk .tag text{fill:var(--ink);font:600 13px/1 var(--text-font);letter-spacing:.1em;text-transform:uppercase}
+#mk{opacity:0;transition:opacity .18s}
+#mk.on{opacity:1}
+#status{position:fixed;left:50%;bottom:var(--s4);transform:translateX(-50%);z-index:6;margin:0;max-width:min(36rem,calc(100% - 2*var(--s3)));padding:var(--s2) var(--s3);background:var(--panel);border:1px solid var(--line);color:var(--ink-2);font-size:var(--t13);letter-spacing:.08em;text-transform:uppercase;text-align:center;font-variant-numeric:tabular-nums}
+#status[hidden]{display:none}
+html.fail #status{position:relative;left:auto;top:auto;bottom:auto;transform:none;max-width:none;margin:96px var(--gutter) 0;text-align:left;z-index:2}
+#status.err{color:var(--ink);letter-spacing:0;text-transform:none;font-size:var(--t17);border-color:var(--accent);bottom:auto;top:64px}
+
+/* header */
+.skip{position:fixed;left:var(--s3);top:-100px;z-index:20;background:var(--accent);color:var(--ground);padding:var(--s2) var(--s3);font-weight:600}
+.skip:focus{top:var(--s3)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--gutter) var(--s4);background:linear-gradient(var(--ground) 45%,rgba(8,3,1,0))}
+.mark{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;text-decoration:none;font-family:var(--display-font);font-weight:700;font-size:var(--t22);letter-spacing:.06em}
+.mark small{font-family:var(--text-font);font-weight:500;font-size:var(--t13);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+#chapters ul{display:flex;gap:var(--s1)}
+#chapters a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s2);font-size:var(--t13);font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);border-bottom:2px solid transparent}
+#chapters a:hover{color:var(--ink)}
+#chapters a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* sections */
+.sec{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:var(--s6) var(--gutter)}
+.sec.right{justify-content:flex-end}
+.copy{max-width:min(34rem,37.8vw)}
+.over{font-size:var(--t13);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--s3)}
+.nb{white-space:nowrap}
+h1{font-family:var(--display-font);font-weight:700;font-size:var(--display);line-height:.88;letter-spacing:.01em;text-transform:uppercase;margin-bottom:var(--s4)}
+h2{font-family:var(--display-font);font-weight:600;font-size:var(--t44);line-height:1.02;margin-bottom:var(--s4)}
+.lede{font-size:var(--t22);line-height:1.4;color:var(--ink);margin-bottom:var(--s4)}
+.copy p+p{margin-top:var(--s3)}
+.copy p{color:var(--ink-2)}
+.copy p strong{color:var(--ink);font-weight:600}
+.stage-note{margin-top:var(--s4);font-size:var(--t13);letter-spacing:.06em;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:0 var(--s4);background:var(--accent);color:var(--ground);font-family:var(--text-font);font-weight:600;font-size:var(--t17);text-decoration:none;border:0;border-radius:2px}
+.btn:hover{background:var(--hot)}
+.btn svg{width:16px;height:16px}
+
+/* scrims keep copy readable where the machine reaches toward it */
+.sec::before,#teardown::before{content:"";position:absolute;inset:-88px 0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 88px,#000 calc(100% - 88px),transparent);mask-image:linear-gradient(transparent,#000 88px,#000 calc(100% - 88px),transparent);background:linear-gradient(90deg,rgba(8,3,1,.9) 0,rgba(8,3,1,.72) 26%,rgba(8,3,1,0) 50%)}
+.sec.right::before{background:linear-gradient(270deg,rgba(8,3,1,.9) 0,rgba(8,3,1,.72) 26%,rgba(8,3,1,0) 50%)}
+#hero .copy{max-width:min(31rem,35vw)}
+#keys .copy,#rugged .copy{max-width:min(28rem,31vw)}
+/* windows between 7:5 and 19:12 crop the Screen close-up under a wide copy block: narrow it so it clears the monitor */
+@media (min-aspect-ratio:7/5) and (max-aspect-ratio:19/12){#screen .copy{max-width:28rem}}
+
+/* teardown */
+#teardown{position:relative;z-index:1;height:520vh;height:520svh;padding:0 var(--gutter)}
+.panel{position:sticky;top:0;height:100vh;height:100svh;max-width:min(30rem,33.5vw);display:flex;flex-direction:column;justify-content:center;padding:72px 0 var(--s3)}
+.panel h2{margin-bottom:var(--s3)}
+.panel .intro{color:var(--ink-2);margin-bottom:var(--s4)}
+.layers{position:relative;max-height:calc(100svh - 262px);overflow-y:auto;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--fill) transparent}
+.layers li{border-bottom:1px solid var(--line)}
+.layers button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.4rem 1fr;column-gap:var(--s2);align-items:baseline;width:100%;min-height:36px;padding:var(--s2) var(--s3) var(--s2) var(--s2);cursor:pointer;color:var(--ink-2);border-left:2px solid transparent}
+.layers button:hover{color:var(--ink)}
+.layers button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.layers .n{font-size:var(--t13);font-weight:600;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.layers .nm{font-weight:600}
+.layers .note{grid-column:2;display:none;margin-top:var(--s1);font-size:var(--t13);line-height:1.45;font-weight:400;color:var(--ink-2)}
+.layers button[aria-current]{background:rgba(99,42,0,.55);color:var(--accent);border-left-color:var(--accent)}
+.layers button[aria-current] .note{display:block;color:var(--ink)}
+/* without script, or if the frames fail, the teardown is a plain list with every note open */
+html:not(.js) #teardown,html.fail #teardown{height:auto}
+html:not(.js) .panel,html.fail .panel{position:static;height:auto;padding:var(--s6) 0}
+html:not(.js) .layers,html.fail .layers{max-height:none;overflow:visible}
+html:not(.js) .layers .note,html.fail .layers .note{display:block}
+html:not(.js) .panel .intro,html.fail .panel .intro{display:none}
+
+/* spec */
+.spec{width:100%;border-collapse:collapse;margin-top:var(--s3)}
+.spec th,.spec td{padding:var(--s2) 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+.spec th{color:var(--ink-2);padding-right:var(--s3);width:46%}
+.spec td{color:var(--ink);font-variant-numeric:tabular-nums}
+.spec td.gap{color:var(--accent);font-weight:600}
+.spec caption{caption-side:top;text-align:left;font-size:var(--t13);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:var(--s3) 0 var(--s1)}
+.src{margin-top:var(--s3);font-size:var(--t13);color:var(--ink-2)}
+
+/* notes */
+#notes{align-items:flex-start;padding-top:var(--s6);padding-bottom:var(--s6)}
+#notes .copy{max-width:44rem;width:100%}
+#notes::before{inset:-88px 0 0;-webkit-mask-image:linear-gradient(transparent,#000 88px);mask-image:linear-gradient(transparent,#000 88px);background:linear-gradient(90deg,rgba(8,3,1,.94) 0,rgba(8,3,1,.9) 58%,rgba(8,3,1,0) 80%)}
+.facts{margin-top:var(--s4)}
+.facts .row{display:grid;grid-template-columns:minmax(7rem,10rem) 1fr;gap:var(--s1) var(--s4);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.facts dt{font-size:var(--t13);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-top:3px}
+.facts dd{color:var(--ink);margin:0}
+.facts dd+dd{margin-top:var(--s2)}
+.facts li{padding-left:var(--s3);position:relative;color:var(--ink)}
+.facts li+li{margin-top:var(--s2)}
+.facts li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:2px;background:var(--accent)}
+.foot{margin-top:var(--s5);font-size:var(--t13);color:var(--ink-2)}
+
+/* no-script and failure layouts: copy sits on a solid panel over the still */
+html:not(.js) .copy,html:not(.js) .panel,html.fail .copy,html.fail .panel{background:rgba(8,3,1,.86);padding:var(--s4)}
+@media (max-width:819px){
+  #chapters{display:none}
+  h2{font-size:34px}
+  .lede{font-size:19px}
+}
+/* narrower than 3:2 (phones, tablets, tall windows): the frames would be cropped under the copy, so the machine sits above and the copy below */
+@media (max-width:819px),(max-aspect-ratio:7/5){
+  .sec::before,.sec.right::before,#teardown::before{display:none}
+  .sec{align-items:flex-end;padding:var(--s6) var(--gutter) var(--s5)}
+  .sec.right{justify-content:flex-start}
+  .copy,#hero .copy,#keys .copy,#rugged .copy,#notes .copy{max-width:none;margin:0 calc(-1*var(--gutter));padding:96px max(var(--gutter),calc((100% - 44rem)/2)) 0;background:linear-gradient(to top,var(--ground) calc(100% - 80px),rgba(8,3,1,0))}
+  .panel{max-width:none;justify-content:flex-end;margin:0 calc(-1*var(--gutter));padding:96px max(var(--gutter),calc((100% - 44rem)/2)) var(--s3);background:linear-gradient(to top,var(--ground) 0,var(--ground) 52svh,rgba(8,3,1,0) 68svh)}
+  .panel .intro{display:none}
+  .panel h2{margin-bottom:var(--s2)}
+  .layers{max-height:34svh;background:var(--ground)}
+  .facts .row{grid-template-columns:1fr}
+  #notes .copy{background:var(--ground);padding-top:var(--s5)}
+}
+@media (max-height:620px){
+  .layers{max-height:calc(100svh - 230px)}
+  .panel .intro{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="#hero">KILN FC-1 <small>Concept</small></a>
+  <nav id="chapters" aria-label="Chapters">
+    <ul>
+      <li><a href="#hero">Machine</a></li>
+      <li><a href="#screen">Screen</a></li>
+      <li><a href="#keys">Keys</a></li>
+      <li><a href="#teardown">Teardown</a></li>
+      <li><a href="#rugged">Rugged</a></li>
+      <li><a href="#spec">Spec</a></li>
+      <li><a href="#notes">Notes</a></li>
+    </ul>
+  </nav>
+</header>
+
+<img class="poster" src="frames/f0000.webp" alt="Render of the KILN FC-1 concept: an open rugged laptop with an orange gas plasma screen, a strap on the left edge and a dial on the right of the keyboard." width="1600" height="900" fetchpriority="high">
+<canvas id="stage" role="img" aria-label="Frames of the KILN FC-1 concept computer, rendered in Blender. The machine turns, opens and comes apart as the page scrolls."></canvas>
+<svg id="mk" aria-hidden="true" focusable="false"><polygon points="0,0 0,0 0,0 0,0"/><g class="tag"><rect x="0" y="0" width="10" height="22"/><text x="8" y="15"></text></g></svg>
+<p id="status" role="status">Loading the render</p>
+
+<main id="main">
+
+<section class="sec" id="hero" aria-labelledby="h-hero">
+  <div class="copy">
+    <p class="over">Concept render. Field computer.</p>
+    <h1 id="h-hero">KILN <span class="nb">FC-1</span></h1>
+    <p class="lede">A portable with a gas plasma screen, a rugged left edge and a lid that comes off in layers. This version is pre-rendered in Blender. Scroll and the camera moves, the lid opens, then the machine comes apart one layer at a time.</p>
+    <a class="btn" href="#teardown">Take it apart
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v10M3.5 8l4.5 4.5L12.5 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+    <p class="stage-note">Stage: prototype. 209 frames from Blender Cycles. No product behind it.</p>
+  </div>
+</section>
+
+<section class="sec right" id="screen" aria-labelledby="h-screen">
+  <div class="copy">
+    <p class="over">01 Screen</p>
+    <h2 id="h-screen">Orange dots on dark brown glass</h2>
+    <p>The panel is a grid of 640 by 480 dots. Each dot is 4 pixels wide on a 6 pixel pitch, drawn on a 3840 by 2880 texture, and a bloom pass in the compositor does the glow. Lit dots are <strong>#F9824A</strong>, the glass behind them is <strong>#1A0800</strong>, and the unlit dots show faintly in <strong>#632A00</strong>.</p>
+    <p>The text on the screen is invented: a 1986 file listing for a made-up survey program. In the teardown the screen prints the name of the layer you are looking at. Each of those thirteen screens is its own texture, rendered into the frames.</p>
+  </div>
+</section>
+
+<section class="sec" id="keys" aria-labelledby="h-keys">
+  <div class="copy">
+    <p class="over">02 Keys</p>
+    <h2 id="h-keys">71 keys, a six-key pad and a dial</h2>
+    <p>Six rows at a 1.1 cm pitch. Right of the keys is a pad of six and a dial block with a knurled wheel and a knob. In front of them sit an optical joystick, a trackpad panel and a label plate in the accent colour. The wordmark on it is invented.</p>
+    <p>The deck is a cream plastic with a rough grain, and the keys are a darker, matte one. In this version the surface finish is the point: the roughness varies across each part, and the edges are worn a little where a hand would hit them.</p>
+  </div>
+</section>
+
+<section id="teardown" aria-labelledby="h-tear">
+  <div class="panel">
+    <p class="over">03 Teardown</p>
+    <h2 id="h-tear">Thirteen layers</h2>
+    <p class="intro">Keep scrolling. The lid lies flat and the stack lifts apart. A frame marks the layer you have reached, and the screen prints its name. Each row below also jumps to its layer.</p>
+    <ol id="layers" class="layers" aria-label="Layers, top to bottom">
+      <li data-layer="bezel"><button type="button"><span class="n">01</span><span class="nm">Bezel</span><span class="note">Front frame with 8 screws, a badge and a speaker grille.</span></button></li>
+      <li data-layer="glass"><button type="button"><span class="n">02</span><span class="nm">Glass</span><span class="note">Cover glass. The plasma dots are drawn on it.</span></button></li>
+      <li data-layer="lcd"><button type="button"><span class="n">03</span><span class="nm">Panel</span><span class="note">A dark slab under the glass. A stand-in for the display itself.</span></button></li>
+      <li data-layer="backlight"><button type="button"><span class="n">04</span><span class="nm">Backlight sheet</span><span class="note">Diffuser sheet with a steel edge bar. A real gas plasma panel would not need it.</span></button></li>
+      <li data-layer="display board"><button type="button"><span class="n">05</span><span class="nm">Display board</span><span class="note">Driver board with 1 chip, 22 small parts and a flex cable.</span></button></li>
+      <li data-layer="lid shell"><button type="button"><span class="n">06</span><span class="nm">Lid shell</span><span class="note">Back plate and wall ring, with a latch ear at the top.</span></button></li>
+      <li data-layer="hinge"><button type="button"><span class="n">07</span><span class="nm">Hinge</span><span class="note">18.8 cm barrel with two accent sleeves and end brackets.</span></button></li>
+      <li data-layer="keyboard"><button type="button"><span class="n">08</span><span class="nm">Keyboard</span><span class="note">Base plate and 71 keys.</span></button></li>
+      <li data-layer="deck"><button type="button"><span class="n">09</span><span class="nm">Deck</span><span class="note">Top plate with the keyboard well, trackpad panel, label plate, pad and dial module.</span></button></li>
+      <li data-layer="shield"><button type="button"><span class="n">10</span><span class="nm">Shield</span><span class="note">Metal plate with 40 vent holes and 5 screws.</span></button></li>
+      <li data-layer="mainboard"><button type="button"><span class="n">11</span><span class="nm">Mainboard</span><span class="note">Circuit board with 2 chips, 64 small parts, 14 capacitors and a gold connector.</span></button></li>
+      <li data-layer="bay"><button type="button"><span class="n">12</span><span class="nm">Bay</span><span class="note">A battery pack and a drive with a round platter.</span></button></li>
+      <li data-layer="chassis"><button type="button"><span class="n">13</span><span class="nm">Chassis</span><span class="note">Tray with 8 standoffs, ribs, front vents and 3 LEDs. It also carries the left slab, the strap and the clip frame.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec right" id="rugged" aria-labelledby="h-rugged">
+  <div class="copy">
+    <p class="over">04 Rugged</p>
+    <h2 id="h-rugged">Parts without jobs</h2>
+    <p>The left edge carries a grooved slab 9.6 cm long, a strap held by three cable ties and a bundle of three wires. A lens barrel sits at the front, and a clip frame with three pins runs down the right.</p>
+    <p>They come from the look of the reference images, and none has a function yet. Each one needs a job before it earns a place on the machine.</p>
+  </div>
+</section>
+
+<section class="sec" id="spec" aria-labelledby="h-spec">
+  <div class="copy">
+    <p class="over">05 Spec</p>
+    <h2 id="h-spec">What exists, and what does not</h2>
+    <table class="spec">
+      <caption>Measured from the 3D model</caption>
+      <tbody>
+        <tr><th scope="row">Base</th><td>26.0 × 19.8 cm</td></tr>
+        <tr><th scope="row">Lid</th><td>21.0 × 17.5 cm</td></tr>
+        <tr><th scope="row">Screen area</th><td>16.0 × 12.0 cm, 4:3</td></tr>
+        <tr><th scope="row">Screen dots</th><td>640 × 480</td></tr>
+        <tr><th scope="row">Keys</th><td>71, plus a pad of 6</td></tr>
+        <tr><th scope="row">Layers</th><td>13</td></tr>
+        <tr><th scope="row">Mesh objects in Blender</th><td>479</td></tr>
+      </tbody>
+    </table>
+    <table class="spec">
+      <caption>Undefined</caption>
+      <tbody>
+        <tr><th scope="row">Weight</th><td class="gap">Undefined</td></tr>
+        <tr><th scope="row">Battery capacity</th><td class="gap">Undefined</td></tr>
+        <tr><th scope="row">Ports and slots</th><td class="gap">Undefined</td></tr>
+        <tr><th scope="row">Processor and memory</th><td class="gap">Undefined</td></tr>
+        <tr><th scope="row">Price and ship date</th><td class="gap">None. There is no product.</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Source for the first table: the model's own scene graph, counted when the first version was built. The Blender count is the number of mesh objects after the glTF import. Model units are centimetres. The "640K" on the screen is a prop, not a memory spec.</p>
+  </div>
+</section>
+
+<section class="sec" id="notes" aria-labelledby="h-notes">
+  <div class="copy">
+    <p class="over">06 Notes</p>
+    <h2 id="h-notes">How this was made</h2>
+    <dl class="facts">
+      <div class="row"><dt>Stage</dt><dd>Prototype. Built and published privately. Not in use in any workflow yet.</dd></div>
+      <div class="row"><dt>Who did what</dt><dd>I chose the subject (a machine from my worlds), the gas plasma colours and the Toshiba T3100 direction. I raised the flat look of browser 3D, and when Claude proposed rendering in Blender first, I said go ahead. Claude, an AI model from Anthropic, wrote the three.js scene, the glTF export, the Blender scripts, the render queue and this page, and ran the tests. I did not approve the object design before the build.</dd></div>
+      <div class="row"><dt>Method</dt><dd>The three.js scene was exported to glTF: 479 mesh objects, 29 materials. In Blender 5.2.1 the materials, lights, camera and bloom were rebuilt by script, then rendered in Cycles on the Metal GPU of an Apple M5 Pro: 128 samples, adaptive sampling, OpenImageDenoise, AgX view transform, 1600 × 900. The 13 layer poses and the camera path come from the web version. Renders ran in a background Blender process, because the live connection timed out on anything heavy. Windows at least 820 px wide and wider than 7:5 get the copy beside the render, and the render slides inside its crop so the machine sits away from the copy. Narrower or taller windows stack the machine above the copy. While you scroll, neighbouring frames blend. When you stop, the page settles on the nearest whole frame, so no half-blended machine stays on screen.</dd></div>
+      <div class="row"><dt>Render time</dt><dd>First pass: 209 frames in 737 s, about 3.5 s a frame, from the render log of one session on one machine. Second pass: 84 frames in 269 s, about 3.2 s a frame, after the Keys and Rugged copy failed a contrast check against the first renders (1.66:1 and 1.04:1). The final set is 125 first-pass frames and 84 second-pass frames.</dd></div>
+      <div class="row"><dt>Surface</dt><dd>Roughness varies by noise on the plastic and metal parts. Edge wear and the small bevels come from shaders. The geometry has no modelled bevels, so a camera close to a corner would show a sharp edge. The cover glass is a dark coated surface with a thin-film layer. It does not refract. The glow around the deck is one 1.8 W light and a bloom pass in the compositor.</dd></div>
+      <div class="row"><dt>Invented</dt><dd>The machine, the name KILN FC-1, the wordmark, every spec on this page and the text on the screen. The left slab, strap, lens barrel and clip frame come from the look of the reference images and have no function.</dd></div>
+      <div class="row"><dt>Page weight</dt><dd>11.57 MB: 209 WebP frames at quality 92 (11.34 MB, 54 KB each on average), fonts 112 KB, frame data 78 KB, this page 44 KB. Frames load anchors first, then fill in.</dd></div>
+      <div class="row"><dt>Checked</dt><dd><ul><li>Claude ran every check below in headless Chrome on Linux.</li><li>Text contrast over the moving render, sampled at fixed scroll positions with the text hidden and the brightest 2% of pixels under each block taken as the worst case. The bar was 4.5:1. Positions were the hero, Screen, Keys, Rugged and Spec chapters and teardown layers 01, 07 and 13 (layer 07 only at 1024 and 390 wide). Lowest result at each size: 6.42:1 at 1280 × 720, 6.63:1 at 1301 × 877, 6.40:1 at 1366 × 768, 6.75:1 at 1440 × 900, 6.41:1 at 1512 × 860, 8.13:1 at 1024 × 768 and 8.13:1 at 390 × 844. The notes section was sampled along its length at 1440, 1366, 1301, 1024 and 390 wide: 8.13:1 at each.</li><li>Keyboard: 23 tab stops in reading order, each with a 3 px solid outline. Enter on a layer row scrolls to that layer and keeps focus on the row. No control is under 24 px. The layer rows are 43 px tall and the nav links 44 px.</li><li>Reduced motion: across 25 evenly spaced scroll positions the page showed 13 different frames, every one a whole frame number from the stop list, with no in-between frames. An earlier run of the same check, before the notes grew longer, showed 14 because the 25 positions fell in different places.</li><li>Load states: with scripts off the text and facts stay readable. With every frame blocked a banner appears within about 4 s and the text stays readable. At 300 ms a frame, a chip reads &ldquo;Loading frames 30 of 209&rdquo; at 1.5 s.</li><li>Frames: 209 files, all 1600 × 900, none blank, and the transferred sets matched by checksum between the Mac and the sandbox.</li><li>Section seams and rest: the contrast sweep above was run again after the fixes. At each of the six section boundaries, scrolled so the boundary sat 300 px from the top of a 1636 &times; 1090 window, the largest row-to-row change in mean brightness at the boundary was 0.6 levels or less on either side. Before the fix the five boundaries that had a seam read 5.2 to 20.0. At those six positions and at one Keys position the page rested on whole frame numbers (16, 38, 57, 179, 202, 208 and 40). One run each.</li></ul></dd></div>
+      <div class="row"><dt>Not checked</dt><dd><ul><li>Any browser except headless Chrome, any real GPU, and any real phone. Frame rate and memory while scrubbing were not measured.</li><li>Sizes other than 390 × 844, 1024 × 768, 1280 × 720, 1301 × 877, 1366 × 768, 1440 × 900 and 1512 × 860, and screens wider than 2.05:1.</li><li>200% zoom. I used a 720 × 450 window as a stand-in and looked at it by eye. Nothing was measured there.</li><li>Contrast between the sampled scroll positions, and the contrast of the marker label on the render.</li><li>Screen readers, forced colours and print.</li><li>Seams and whole-frame rest were checked in one window size, 1636 &times; 1090. Other sizes were not scanned for seams.</li><li>How the page looks with only some frames missing. The state was entered once and the status chip read, with no frame-by-frame review.</li></ul></dd></div>
+      <div class="row"><dt>Open</dt><dd><ul><li>The mesh count is 479 in Blender. The three.js scene graph reports 119 meshes with 382 instances. I have not reconciled the two numbers.</li><li>The camera path is fixed. The view cannot be orbited, and framing on narrow screens is a crop of the same frames.</li><li>The accent plate renders paler than the brand colour: #F7B299 in one sample in the Keys chapter, against #F9824A in the design system. The tone mapping and the bloom lighten it.</li><li>Depth of field and bloom soften the print on the plate. It cannot be read at 3x zoom in the Keys chapter.</li><li>On a phone the Screen and Keys chapters show the machine small.</li><li>In a 720 × 450 window the primary button sits below the fold.</li><li>The layer rows do nothing without script.</li><li>While you scroll, two neighbouring frames blend, and the machine looks doubled for a moment. It settles on one frame once you stop. I did not measure how long the settle takes.</li></ul></dd></div>
+    </dl>
+    <p class="foot">Concept only. There is no KILN FC-1 and nothing here is for sale. Rendered in Blender, assembled by Claude.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+'use strict';
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const narrowMQ = matchMedia('(max-width:819px),(max-aspect-ratio:7/5)');
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d', {alpha: false});
+const statusEl = document.getElementById('status');
+const svg = document.getElementById('mk');
+const mkPoly = svg.querySelector('polygon');
+const mkTag = svg.querySelector('.tag');
+const mkTagRect = mkTag.querySelector('rect');
+const mkTagText = mkTag.querySelector('text');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const url = (i) => 'frames/f' + String(i).padStart(4, '0') + '.webp';
+const GROUND = '#080301';
+
+let D = null, N = 0, FW = 1600, FH = 900;
+const blobs = [], loading = new Set(), failed = new Set();
+const bitmaps = new Map(), decoding = new Set();
+const CAP = 16;
+let loaded = 0, order = [], cursor = 0;
+const urgent = [];
+
+// ---------- layout and scroll mapping ----------
+let W = 0, H = 0, dpr = 1, pts = [];
+const items = [...document.querySelectorAll('#layers li')];
+const layerButtons = items.map((li) => li.querySelector('button'));
+const layerKeys = items.map((li) => li.dataset.layer);
+const layerList = document.getElementById('layers');
+const chapLinks = [...document.querySelectorAll('#chapters a')];
+const chapSecs = chapLinks.map((a) => document.querySelector(a.getAttribute('href')));
+let layerMid = [];
+
+function measure() {
+  W = innerWidth; H = innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  if (!D) return;
+  const sy = scrollY, A = D.anchors;
+  const center = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return Math.max(0, r.top + sy + r.height / 2 - H / 2); };
+  const tr = document.getElementById('teardown').getBoundingClientRect();
+  const top = tr.top + sy, span = Math.max(1, tr.height - H);
+  pts = [
+    {y: 0, f: A[0]}, {y: center('screen'), f: A[1]}, {y: center('keys'), f: A[2]},
+    {y: top, f: A[3]}, {y: top + span * 0.22, f: A[4]}, {y: top + span, f: A[5]},
+    {y: center('rugged'), f: A[6]}, {y: center('spec'), f: A[7]}, {y: center('notes'), f: A[7]}
+  ];
+  pts.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < pts.length; i++) if (pts[i].y <= pts[i - 1].y) pts[i].y = pts[i - 1].y + 1;
+  dirty = true; kick();
+}
+function frameAt(y) {
+  if (!pts.length) return 0;
+  if (y <= pts[0].y) return pts[0].f;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (y < b.y) return a.f + (b.f - a.f) * ((y - a.y) / (b.y - a.y));
+  }
+  return pts[pts.length - 1].f;
+}
+function yAtFrame(f) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (b.f > a.f && f >= a.f && f <= b.f) return a.y + (f - a.f) / (b.f - a.f) * (b.y - a.y);
+  }
+  return 0;
+}
+function setChapter(y) {
+  let idx = 0;
+  chapSecs.forEach((s, i) => { if (s && s.getBoundingClientRect().top + scrollY - H * 0.55 <= y) idx = i; });
+  chapLinks.forEach((a, i) => { if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+}
+
+// ---------- loading ----------
+function buildOrder() {
+  const seen = new Set();
+  const add = (i) => { if (i >= 0 && i < N && !seen.has(i)) { seen.add(i); order.push(i); } };
+  add(0); D.anchors.forEach(add);
+  for (let i = 0; i < N; i += 8) add(i);
+  for (let i = 0; i < N; i += 4) add(i);
+  for (let i = 0; i < N; i += 2) add(i);
+  for (let i = 0; i < N; i++) add(i);
+}
+function want(i) { i = clamp(Math.round(i), 0, N - 1); if (!blobs[i] && !loading.has(i) && !failed.has(i) && !urgent.includes(i)) urgent.unshift(i); }
+function nextToLoad() {
+  while (urgent.length) { const i = urgent.shift(); if (!blobs[i] && !loading.has(i) && !failed.has(i)) return i; }
+  while (cursor < order.length) { const i = order[cursor++]; if (!blobs[i] && !loading.has(i) && !failed.has(i)) return i; }
+  return -1;
+}
+async function worker() {
+  for (;;) {
+    const i = nextToLoad();
+    if (i < 0) return;
+    loading.add(i);
+    let ok = false;
+    for (let t = 0; t < 3 && !ok; t++) {
+      try { const r = await fetch(url(i)); if (!r.ok) throw new Error(String(r.status)); blobs[i] = await r.blob(); ok = true; }
+      catch (e) { if (t < 2) await sleep(400 * (t + 1)); }
+    }
+    loading.delete(i);
+    if (ok) loaded++; else failed.add(i);
+    // six frames failed and none has ever loaded: the frame folder is unreachable, so stop retrying and show the plain layout
+    if (!loaded && failed.size >= 6 && !root.classList.contains('fail')) fail('The frames did not load. The text is all here, but the render is missing.');
+    updateStatus(); dirty = true; kick();
+    if (root.classList.contains('fail')) return;
+  }
+}
+function updateStatus() {
+  if (root.classList.contains('fail')) return;
+  const done = loaded + failed.size;
+  if (failed.size && done >= N) { statusEl.hidden = false; statusEl.className = 'err'; statusEl.textContent = failed.size + ' of ' + N + ' frames did not load. The page shows the nearest frame it has.'; return; }
+  if (done >= N) { statusEl.hidden = true; return; }
+  statusEl.hidden = false; statusEl.className = '';
+  statusEl.textContent = 'Loading frames ' + loaded + ' of ' + N;
+}
+async function decode(blob) {
+  if (self.createImageBitmap) return createImageBitmap(blob);
+  const u = URL.createObjectURL(blob);
+  const img = new Image(); img.src = u; await img.decode(); URL.revokeObjectURL(u); return img;
+}
+function bitmapFor(i) {
+  const b = bitmaps.get(i);
+  if (b) { bitmaps.delete(i); bitmaps.set(i, b); return b; }
+  if (blobs[i] && !decoding.has(i)) {
+    decoding.add(i);
+    decode(blobs[i]).then((bm) => {
+      bitmaps.set(i, bm); decoding.delete(i);
+      while (bitmaps.size > CAP) { const k = bitmaps.keys().next().value; const old = bitmaps.get(k); bitmaps.delete(k); if (old && old.close) old.close(); }
+      dirty = true; kick();
+    }).catch(() => { decoding.delete(i); blobs[i] = null; failed.add(i); loaded--; updateStatus(); });
+  }
+  return null;
+}
+function nearestDecoded(i) {
+  for (let d = 0; d < 20; d++) {
+    for (const j of d === 0 ? [i] : [i - d, i + d]) { const b = bitmaps.get(j); if (b) return {b, j}; }
+  }
+  return null;
+}
+
+// ---------- drawing ----------
+function place(i0, i1, a) {
+  const b0 = D.frames[i0].bb, b1 = D.frames[i1].bb;
+  const bb = b0.map((v, k) => v + (b1[k] - v) * a);
+  const vx0 = Math.max(0, bb[0]), vx1 = Math.min(1, bb[2]), vy0 = Math.max(0, bb[1]), vy1 = Math.min(1, bb[3]);
+  if (!narrowMQ.matches) {
+    let s = Math.max(W / FW, H / FH);
+    if (W / H > 2.05) s = Math.min(s, H / FH);
+    const e = (FW * s - W) / 2;     // crop surplus on each side when the frame is wider than the window
+    let x = (W - FW * s) / 2;
+    if (e > 0) {                    // slide the frame inside that surplus so the machine sits on the side away from the copy, never past the window edge
+      const want = -e * (1 - anchor * 0.9);
+      const lo = Math.max(W - FW * s, 12 - vx0 * FW * s), hi = Math.min(0, W - 12 - vx1 * FW * s);
+      if (lo <= hi) x = clamp(want, lo, hi);
+    }
+    return {s, x, y: (H - FH * s) / 2};
+  }
+  const availW = W * 0.97, availH = H * 0.5;
+  const s = Math.max(0.34, Math.min(availW / Math.max(0.05, (vx1 - vx0) * FW), availH / Math.max(0.05, (vy1 - vy0) * FH)));
+  const cx = (vx0 + vx1) / 2 * FW * s;
+  const px = FW * s > W ? clamp(W / 2 - cx, W - FW * s, 0) : W / 2 - cx;
+  let y;
+  if (bb[3] > 1) y = H * 0.56 - FH * s;           // machine runs off the bottom of the frame: hide that edge under the copy
+  else y = clamp(H * 0.3 - (vy0 + vy1) / 2 * FH * s, 64 - vy0 * FH * s, H * 0.56 - vy1 * FH * s);
+  return {s, x: px, y};
+}
+let activeLayer = -2;
+function setActive(li) {
+  if (li === activeLayer) return;
+  activeLayer = li;
+  layerButtons.forEach((b, k) => { if (k === li) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  const el = items[li];
+  if (el && layerList && layerList.scrollHeight > layerList.clientHeight) layerList.scrollTop = el.offsetTop - layerList.clientHeight / 2 + el.offsetHeight / 2;
+}
+function drawMarker(i0, i1, a, li, p) {
+  const f0 = D.frames[i0], f1 = D.frames[i1];
+  if (li < 0 || !f0.mk || !f1.mk) { svg.classList.remove('on'); return; }
+  const q0 = f0.mk[li], q1 = f1.mk[li];
+  const pt = (k) => { const u = q0[k][0] + (q1[k][0] - q0[k][0]) * a, v = q0[k][1] + (q1[k][1] - q0[k][1]) * a; return [p.x + u * FW * p.s, p.y + v * FH * p.s]; };
+  const P = [pt(0), pt(1), pt(2), pt(3)];
+  mkPoly.setAttribute('points', P.map((c) => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' '));
+  const label = String(li + 1).padStart(2, '0') + ' ' + layerKeys[li];
+  if (mkTagText.textContent !== label) { mkTagText.textContent = label; mkTagRect.setAttribute('width', String(Math.ceil(label.length * 8.6 + 16))); }
+  const lx = Math.min(W - 160, Math.max(8, Math.min(...P.map((c) => c[0]))));
+  const ly = Math.max(60, Math.min(...P.map((c) => c[1])) - 30);
+  mkTag.setAttribute('transform', 'translate(' + lx.toFixed(1) + ',' + ly.toFixed(1) + ')');
+  svg.classList.add('on');
+}
+function draw(f) {
+  f = clamp(f, 0, N - 1);
+  const i0 = Math.floor(f), i1 = Math.min(N - 1, i0 + 1), a = f - i0;
+  const iN = Math.round(f);
+  for (const j of [i0, i1, iN - 2, iN + 2]) if (j >= 0 && j < N) { want(j); bitmapFor(j); }
+  const b0 = bitmaps.get(i0), b1 = bitmaps.get(i1);
+  const p = place(i0, i1, a);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  let drawn = false;
+  if (b0) { ctx.drawImage(b0, p.x, p.y, FW * p.s, FH * p.s); drawn = true; if (b1 && a > 0.02) { ctx.globalAlpha = a; ctx.drawImage(b1, p.x, p.y, FW * p.s, FH * p.s); ctx.globalAlpha = 1; } }
+  else if (b1) { ctx.drawImage(b1, p.x, p.y, FW * p.s, FH * p.s); drawn = true; }
+  else { const n = nearestDecoded(iN); if (n) { ctx.drawImage(n.b, p.x, p.y, FW * p.s, FH * p.s); drawn = true; } }
+  // the frames' black is true black; adding the page ground keeps their edges invisible against it
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = GROUND; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  {   // wherever the frame stops inside the viewport (stacked layouts, ultra-wide), fade its edge into the page ground so no lit rectangle shows
+    const x0 = p.x, y0 = p.y, x1 = p.x + FW * p.s, y1 = p.y + FH * p.s, EV = 72, EH = 56;
+    const fade = (ax, ay, bx, by, rx, ry, rw, rh) => { const g = ctx.createLinearGradient(ax, ay, bx, by); g.addColorStop(0, GROUND); g.addColorStop(1, 'rgba(8,3,1,0)'); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
+    if (y0 > 4) fade(0, y0, 0, y0 + EV, x0, y0, x1 - x0, EV);
+    if (y1 < H - 4) fade(0, y1, 0, y1 - EV, x0, y1 - EV, x1 - x0, EV);
+    if (x0 > 4) fade(x0, 0, x0 + EH, 0, x0, y0, EH, y1 - y0);
+    if (x1 < W - 4) fade(x1, 0, x1 - EH, 0, x1 - EH, y0, EH, y1 - y0);
+  }
+  if (drawn && !root.classList.contains('ready')) root.classList.add('ready');
+  const li = D.frames[iN].li;
+  setActive(li);
+  drawMarker(i0, i1, a, li, p);
+}
+
+// ---------- loop ----------
+let target = 0, shown = 0, dirty = true, running = false, lastT = 0, stops = [], anchor = 1, lastY = -1, lastMove = 0;
+const secEls = [...document.querySelectorAll('main > section')];
+// +1: the copy is on the left, so the machine moves right. -1: the copy is on the right, so it moves left.
+function copySide() { const m = innerHeight / 2; for (const el of secEls) { const r = el.getBoundingClientRect(); if (r.top <= m && r.bottom > m) return el.classList.contains('right') ? -1 : 1; } return 1; }
+function quantize(f) { let best = stops[0], d = 1e9; for (const s of stops) { const dd = Math.abs(s - f); if (dd < d) { d = dd; best = s; } } return best; }
+function kick() { if (!running && D) { running = true; requestAnimationFrame(tick); } }
+function tick(now) {
+  running = false;
+  const dt = Math.min(0.1, (now - lastT) / 1000 || 0.016); lastT = now;
+  const y = scrollY;
+  const t = frameAt(y);
+  if (y !== lastY) { lastY = y; lastMove = now; }
+  const resting = now - lastMove > 140;
+  // while the page scrolls, neighbouring frames blend so the move stays smooth; once it stops, settle on the nearest whole frame so no ghost image stays on screen
+  target = reduce ? quantize(t) : (resting ? Math.round(t) : t);
+  if (reduce) shown = target;
+  else { shown += (target - shown) * (1 - Math.exp(-dt * 14)); if (Math.abs(target - shown) < 0.01) shown = target; }
+  const side = copySide();
+  if (reduce) anchor = side;
+  else { anchor += (side - anchor) * (1 - Math.exp(-dt * 5)); if (Math.abs(side - anchor) < 0.005) anchor = side; }
+  draw(shown);
+  setChapter(y);
+  if (shown !== target || anchor !== side || dirty || (!reduce && !resting && t !== Math.round(t))) { dirty = false; if (shown !== target || anchor !== side || (!reduce && !resting && t !== Math.round(t))) kick(); }
+}
+
+// ---------- start ----------
+async function start() {
+  try {
+    const r = await fetch('frames.json'); if (!r.ok) throw new Error(String(r.status));
+    D = await r.json();
+  } catch (e) { fail('The frame list did not load. A still of the machine is shown instead.'); return; }
+  N = D.n; FW = D.w; FH = D.h;
+  const mids = D.layers.map((_, L) => { const ix = []; D.frames.forEach((f, i) => { if (f.li === L) ix.push(i); }); return ix.length ? ix.reduce((s, v) => s + v, 0) / ix.length : 0; });
+  layerMid = mids;
+  stops = [D.anchors[0], D.anchors[1], D.anchors[2], D.anchors[3], D.anchors[4] + 1, ...mids.map((m) => Math.round(m)), D.anchors[6], D.anchors[7]];
+  buildOrder();
+  window.KILN_SCRUB = {get shown() { return shown; }, get target() { return target; }, get pts() { return pts; }, get loaded() { return loaded; }, get failed() { return failed.size; }, layerMid, N, yAtFrame, frameAt, snap() { shown = target; dirty = true; kick(); }};
+  measure();
+  layerButtons.forEach((b, i) => b.addEventListener('click', () => {
+    scrollTo({top: yAtFrame(layerMid[i]), behavior: reduce ? 'auto' : 'smooth'});
+  }));
+  let rz = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(measure); });
+  addEventListener('scroll', kick, {passive: true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  addEventListener('load', measure);
+  for (let k = 0; k < 6; k++) worker();
+  updateStatus();
+  kick();
+}
+function fail(msg) {
+  root.classList.add('fail');
+  statusEl.hidden = false; statusEl.className = 'err'; statusEl.textContent = msg;
+}
+start().catch(() => fail('The render did not start. A still of the machine is shown instead.'));
+})();
+</script>
+</body>
+</html>
