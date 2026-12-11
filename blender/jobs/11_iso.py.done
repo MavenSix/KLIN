@@ -1,0 +1,18 @@
+import math
+scene = bpy.context.scene
+scene.compositing_node_group = None
+S.P.update(exposure=-0.3, floor_spec=0.2, floor_reach=0.35, floor_pool=(0.010, 0.004, 0.0015))
+S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+S.machine_only(scene, ('RimR', 'RimL', 'Fill'))
+S.apply_state(scene, S.CAMS['hero'], aspect=16 / 9)
+scene.render.resolution_x = 960; scene.render.resolution_y = 540; scene.cycles.samples = 48
+names = ['Key', 'Top', 'RimR', 'RimL', 'Fill', 'PlasmaGlow']
+base = {n: bpy.data.lights[n].energy for n in names if n in bpy.data.lights}
+print('[kiln] energies', base, flush=True)
+for only in names + ['none']:
+    for n, e in base.items():
+        bpy.data.lights[n].energy = e if n == only else 0.0
+    K.timing_render(scene, os.path.join(HOME, 'out_S_%s.png' % only))
+for n, e in base.items():
+    bpy.data.lights[n].energy = e
+print('[kiln] job11 finished', flush=True)

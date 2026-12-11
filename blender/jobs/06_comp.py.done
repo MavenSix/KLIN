@@ -1,0 +1,22 @@
+import sys, traceback
+scene = bpy.context.scene
+try:
+    ng = bpy.data.node_groups.get('KilnComp') or bpy.data.node_groups.new('KilnComp', 'CompositorNodeTree')
+    for n in list(ng.nodes): ng.nodes.remove(n)
+    rl = ng.nodes.new('CompositorNodeRLayers')
+    gl = ng.nodes.new('CompositorNodeGlare')
+    go_ = ng.nodes.new('NodeGroupOutput')
+    for s in gl.inputs:
+        dv = getattr(s, 'default_value', None)
+        try: dv = tuple(dv)
+        except Exception: pass
+        extra = ''
+        if s.type == 'MENU':
+            try: extra = [i.identifier for i in s.bl_rna.properties['default_value'].enum_items]
+            except Exception as e: extra = 'menu?%s' % e
+        print('[kiln] glare in:', s.name, s.type, dv, extra, flush=True)
+    print('[kiln] glare outs:', [(s.name, s.type) for s in gl.outputs], flush=True)
+    print('[kiln] groupout ins:', [(s.name, s.type) for s in go_.inputs], flush=True)
+    print('[kiln] rl outs:', [s.name for s in rl.outputs], flush=True)
+except Exception:
+    traceback.print_exc(); sys.stdout.flush()

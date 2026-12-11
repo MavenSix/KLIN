@@ -1,0 +1,17 @@
+def chain(o):
+    n = []
+    while o is not None:
+        n.append(o.name); o = o.parent
+    return '/'.join(reversed(n))
+seen = {}
+for o in bpy.data.objects:
+    if o.type != 'MESH': continue
+    c = chain(o)
+    if 'ezel' in c or 'lGlass' in c or 'glass' in c.lower():
+        mats = [s.material.name if s.material else None for s in o.material_slots]
+        print('[kiln] OBJ', c, mats, 'dims_cm', tuple(round(x, 2) for x in o.dimensions), flush=True)
+m = bpy.data.materials['dark']
+for nd in m.node_tree.nodes:
+    if nd.bl_idname == 'ShaderNodeBsdfPrincipled':
+        print('[kiln] dark base', tuple(nd.inputs['Base Color'].default_value), 'rough', nd.inputs['Roughness'].default_value, flush=True)
+print('[kiln] job09 finished', flush=True)

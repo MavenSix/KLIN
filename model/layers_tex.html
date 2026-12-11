@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:KilnMono;font-weight:600;src:url(jbmono600.woff2) format("woff2")}</style></head><body><script>
+const LAYERS=[['bezel','FRONT FRAME  8 SCREWS'],['glass','COVER GLASS'],['lcd','PANEL SLAB  STAND-IN'],['backlight','DIFFUSER SHEET  NOT FOR PLASMA'],['display board','DRIVER BOARD  1 CHIP'],['lid shell','BACK PLATE AND WALL RING'],['hinge','BARREL 18.8 CM  2 SLEEVES'],['keyboard','BASE PLATE  71 KEYS'],['deck','TOP PLATE  DIAL MODULE'],['shield','METAL PLATE  40 VENTS'],['mainboard','PCB  2 CHIPS  64 SMALL PARTS'],['bay','BATTERY AND DRIVE'],['chassis','TRAY  8 STANDOFFS  3 LEDS']];
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function lit(lines,row,col,main){
+  const logical=cv(640,480);const lg=logical.getContext('2d',{willReadFrequently:true});
+  lg.fillStyle='#fff';lg.textBaseline='top';lg.font='600 22px KilnMono, monospace';
+  const pad=26,rowH=27;
+  lines.forEach((ln,i)=>lg.fillText(ln,pad,pad+i*rowH));
+  lg.fillRect(pad+col*13.2,pad+row*rowH+3,12,20);
+  const px=lg.getImageData(0,0,640,480).data;
+  const K=6,D=4,W=640*K,H=480*K;
+  const l=cv(W,H),lc=l.getContext('2d');
+  lc.fillStyle='#000';lc.fillRect(0,0,W,H);lc.fillStyle=main;
+  for(let y=0;y<480;y++)for(let x=0;x<640;x++)if(px[(y*640+x)*4+3]>110)lc.fillRect(x*K,y*K,D,D);
+  return l.toDataURL('image/png');
+}
+window.RUN=async()=>{
+  await document.fonts.load('600 22px KilnMono');
+  const out=[];
+  LAYERS.forEach(([k,s],i)=>{
+    const n=String(i+1).padStart(2,'0');
+    const lines=['KILN FC-1 FIELD COMPUTER','STACK VIEW','','A>LAYER '+n+' OF 13','',' '+k.toUpperCase(),' '+s];
+    out.push(lit(lines,3,lines[3].length,'#F9824A'));
+  });
+  return out;
+};
+</script></body></html>

@@ -1,0 +1,13 @@
+import math
+scene = bpy.context.scene
+ng = bpy.data.node_groups.get('KilnComp')
+scene.compositing_node_group = ng
+gl = [n for n in ng.nodes if n.bl_idname == 'CompositorNodeGlare'][0]
+for k, v in (('Threshold', 1.0), ('Strength', 0.45), ('Size', 0.6), ('Smoothness', 0.35)):
+    gl.inputs[k].default_value = v
+S.build_materials(); S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+for tag in ('hero', 'screen', 'keys', 'tear0', 'tear1', 'rugged', 'spec'):
+    S.apply_state(scene, dict(S.CAMS[tag]), aspect=16 / 9)
+    scene.render.resolution_x = 1280; scene.render.resolution_y = 720; scene.cycles.samples = 96
+    K.timing_render(scene, os.path.join(HOME, 'out_W_%s.png' % tag))
+print('[kiln] job15 finished', flush=True)

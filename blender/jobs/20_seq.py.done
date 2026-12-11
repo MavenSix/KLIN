@@ -1,0 +1,109 @@
+# Frame sequence for the scroll-scrub page: 209 frames, 1600x900, Cycles Metal. Resumable: skips frames that exist.
+import json, math
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+
+N_W, N_H, SPP = 1600, 900, 128
+OUT = os.path.join(HOME, 'frames'); os.makedirs(OUT, exist_ok=True)
+scene = bpy.context.scene
+
+# ---- state timeline (mirrors the page anchors) ----
+C = {k: dict(v) for k, v in S.CAMS.items()}
+C['tear2'] = dict(open=100, explode=1, yaw=46, cam=(-24, 52, 86), target=(0, 15, 3), fov=30, shift=0.2, shiftY=0.0, fstop=9.0)
+NUM = ('open', 'explode', 'yaw', 'fov', 'shift', 'shiftY', 'fstop')
+VEC = ('cam', 'target')
+def sm(t):
+    t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
+def mix(a, b, t):
+    o = {k: a[k] + (b[k] - a[k]) * t for k in NUM}
+    for k in VEC: o[k] = tuple(a[k][i] + (b[k][i] - a[k][i]) * t for i in range(3))
+    return o
+SEGS = [('hero', 'screen', 22), ('screen', 'keys', 22), ('keys', 'tear0', 18), ('tear0', 'tear1', 40), ('tear1', 'tear2', 60), ('tear2', 'rugged', 24), ('rugged', 'spec', 22)]
+states = []; anchors = [0]
+for a, b, n in SEGS:
+    for i in range(n):
+        states.append(mix(C[a], C[b], sm(i / n)))
+    anchors.append(anchors[-1] + n)
+states.append(dict(C['spec']))
+NF = len(states)
+print('[kiln] seq frames', NF, 'anchors', anchors, flush=True)
+
+LAYER_KEYS = ['bezel', 'glass', 'lcd', 'backlight', 'display board', 'lid shell', 'hinge', 'keyboard', 'deck', 'shield', 'mainboard', 'bay', 'chassis']
+LID = {'bezel', 'glass', 'lcd', 'backlight', 'display board', 'lid shell'}
+def tear_p(f):
+    a3, a4, a5 = anchors[3], anchors[4], anchors[6 - 1]  # tear0, tear1, end of hold
+    if f < a3 or f > a5: return None
+    if f <= a4: return 0.22 * (f - a3) / (a4 - a3)
+    return 0.22 + 0.78 * (f - a4) / (a5 - a4)
+def layer_idx(f):
+    p = tear_p(f)
+    if p is None or p <= 0.24 or p > 1.02: return -1
+    return max(0, min(12, int(math.floor(((p - 0.24) / 0.76) * 13))))
+
+# ---- materials once ----
+ng = bpy.data.node_groups.get('KilnComp'); scene.compositing_node_group = ng
+gl = [n for n in ng.nodes if n.bl_idname == 'CompositorNodeGlare'][0]
+for k, v in (('Threshold', 1.0), ('Strength', 0.45), ('Size', 0.6), ('Smoothness', 0.35)):
+    gl.inputs[k].default_value = v
+S.build_materials(); S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+bpy.data.lights['PlasmaGlow'].energy = 1.8
+scene.render.resolution_x = N_W; scene.render.resolution_y = N_H; scene.cycles.samples = SPP
+scene.render.image_settings.color_depth = '8'
+litnodes = [nd for nd in bpy.data.materials['screen'].node_tree.nodes if nd.bl_idname == 'ShaderNodeTexImage' and nd.image and nd.image.name.startswith('screen_lit')]
+assert len(litnodes) == 1, len(litnodes)
+BOOT = litnodes[0].image
+LAYIMG = {}
+def lit_for(idx):
+    if idx < 0: return BOOT
+    if idx not in LAYIMG: LAYIMG[idx] = S.load_img('lit_L%02d.png' % (idx + 1))
+    return LAYIMG[idx]
+
+kiln = bpy.data.objects['kiln']
+meshes = [o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'Floor']
+def proj(cam, wv):
+    c = world_to_camera_view(scene, cam, wv)
+    return (round(c.x, 4), round(1.0 - c.y, 4))
+def layer_quad(cam, key):
+    obj = bpy.data.objects[key]
+    loc = kiln.matrix_world.inverted() @ obj.matrix_world.translation   # Blender-local cm; three y = loc.z
+    y3 = loc.z + (0.0 if (key in LID or key == 'hinge') else 0.5)
+    if key in LID: w, d, z0 = 22.6, 19.0, 0.0
+    elif key == 'hinge': w, d, z0 = 21.0, 2.6, 9.2
+    else: w, d, z0 = 28.0, 21.4, 0.0
+    pts = []
+    for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        three = (sx * w / 2, y3, z0 + sz * d / 2)
+        wv = kiln.matrix_world @ Vector((three[0], -three[2], three[1]))
+        pts.append(proj(cam, wv))
+    return pts
+
+# ---- pass 1: per-frame screen-space data (no render) ----
+meta = []
+t0 = time.time()
+for f, st in enumerate(states):
+    S.apply_state(scene, st, aspect=N_W / N_H)
+    cam = scene.camera
+    xs, ys = [], []
+    for o in meshes:
+        mw = o.matrix_world
+        for c in o.bound_box:
+            u, v = proj(cam, mw @ Vector(c)); xs.append(u); ys.append(v)
+    rec = {'bb': [round(min(xs), 4), round(min(ys), 4), round(max(xs), 4), round(max(ys), 4)], 's': round(st['explode'], 3), 'li': layer_idx(f)}
+    if st['explode'] > 0.8:
+        rec['mk'] = [layer_quad(cam, k) for k in LAYER_KEYS]
+    meta.append(rec)
+print('[kiln] seq pass1 %.1fs' % (time.time() - t0), flush=True)
+json.dump({'n': NF, 'w': N_W, 'h': N_H, 'anchors': anchors, 'layers': LAYER_KEYS, 'frames': meta}, open(os.path.join(OUT, 'frames.json'), 'w'), separators=(',', ':'))
+
+# ---- pass 2: render ----
+tot = 0.0; done = 0
+for f, st in enumerate(states):
+    path = os.path.join(OUT, 'f%04d.png' % f)
+    if os.path.exists(path):
+        continue
+    S.apply_state(scene, st, aspect=N_W / N_H)
+    litnodes[0].image = lit_for(meta[f]['li'])
+    dt = K.timing_render(scene, path)
+    tot += dt; done += 1
+    print('[kiln] seq %d/%d li=%d  avg %.1fs' % (f + 1, NF, meta[f]['li'], tot / done), flush=True)
+print('[kiln] job20 finished frames=%d total_render_s=%.0f' % (done, tot), flush=True)

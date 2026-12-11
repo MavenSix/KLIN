@@ -1,0 +1,21 @@
+import traceback
+scene = bpy.context.scene
+print('[kiln] has compositing_node_group:', hasattr(scene, 'compositing_node_group'), '| use_nodes:', hasattr(scene, 'use_nodes'), flush=True)
+try:
+    ng = bpy.data.node_groups.get('KilnComp') or bpy.data.node_groups.new('KilnComp', 'CompositorNodeTree')
+    for n in list(ng.nodes): ng.nodes.remove(n)
+    try:
+        ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    except Exception as e:
+        print('[kiln] interface socket:', e)
+    rl = ng.nodes.new('CompositorNodeRLayers')
+    gl = ng.nodes.new('CompositorNodeGlare')
+    go_ = ng.nodes.new('NodeGroupOutput')
+    print('[kiln] glare types:', [i.identifier for i in gl.bl_rna.properties['glare_type'].enum_items], flush=True)
+    print('[kiln] glare inputs:', [(s.name, s.type) for s in gl.inputs], flush=True)
+    print('[kiln] glare props:', [p.identifier for p in gl.bl_rna.properties if p.identifier not in ('rna_type','name','label','location','width','height','dimensions','inputs','outputs','internal_links','parent','select','show_options','show_preview','hide','mute','show_texture','bl_idname','bl_label','bl_description','bl_icon','bl_static_type','bl_width_default','bl_width_min','bl_width_max','bl_height_default','bl_height_min','bl_height_max','type','color','use_custom_color','width_hidden')], flush=True)
+    print('[kiln] output sockets of group out:', [(s.name, s.type) for s in go_.inputs], flush=True)
+    scene.compositing_node_group = ng
+    print('[kiln] assigned compositing group', flush=True)
+except Exception:
+    traceback.print_exc(); sys.stdout.flush()

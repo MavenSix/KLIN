@@ -1,0 +1,7 @@
+# one-time scene setup inside the server
+scene = bpy.context.scene
+K.setup_render(scene, 960, 540, samples=64)
+scene.render.use_persistent_data = True
+S.build_materials(); S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+S.apply_state(scene, S.CAMS['hero'])
+print('[kiln] setup done', flush=True)

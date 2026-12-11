@@ -1,0 +1,26 @@
+import sys, traceback
+scene = bpy.context.scene
+ng = bpy.data.node_groups.get('KilnComp') or bpy.data.node_groups.new('KilnComp', 'CompositorNodeTree')
+for n in list(ng.nodes): ng.nodes.remove(n)
+rl = ng.nodes.new('CompositorNodeRLayers'); gl = ng.nodes.new('CompositorNodeGlare'); go_ = ng.nodes.new('NodeGroupOutput')
+print('[kiln] first glare inputs:', [(s.name, s.type) for s in gl.inputs][:6], flush=True)
+for cand in ('Bloom', 'BLOOM'):
+    try:
+        gl.inputs['Type'].default_value = cand; print('[kiln] Type ok ->', cand, flush=True); break
+    except Exception as e:
+        print('[kiln] Type', cand, 'fail:', str(e)[:300], flush=True)
+for k, v in (('Threshold', 0.8), ('Strength', 0.35), ('Size', 0.6), ('Smoothness', 0.35), ('Saturation', 1.0)):
+    try: gl.inputs[k].default_value = v
+    except Exception as e: print('[kiln] set', k, 'fail', str(e)[:120], flush=True)
+ng.links.new(rl.outputs['Image'], gl.inputs['Image'])
+ng.links.new(gl.outputs['Image'], go_.inputs['Image'])
+scene.compositing_node_group = ng
+print('[kiln] compositing group assigned:', scene.compositing_node_group.name, flush=True)
+S.P.update(glow=22.0, exposure=-0.2, floor_spec=0.28, floor_reach=0.4, floor_pool=(0.025, 0.010, 0.004))
+S.build_materials(); S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+S.apply_state(scene, S.CAMS['hero'], aspect=16 / 9)
+scene.render.resolution_x = 1280; scene.render.resolution_y = 720; scene.cycles.samples = 96
+K.timing_render(scene, os.path.join(HOME, 'out_P_bloom.png'))
+scene.compositing_node_group = None
+K.timing_render(scene, os.path.join(HOME, 'out_P_nobloom.png'))
+print('[kiln] job07 finished', flush=True)

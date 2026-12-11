@@ -1,0 +1,12 @@
+import {createRequire} from 'node:module';
+const req = createRequire('/home/claude/repos/cutaway-src/node_modules/x.js');
+const {chromium} = req('playwright');
+const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--hide-scrollbars']});
+const page = await (await browser.newContext({viewport: {width: 1440, height: 900}})).newPage();
+await page.goto('http://127.0.0.1:8765/index.html', {waitUntil: 'commit'});
+await page.waitForSelector('#hero');
+await page.waitForTimeout(600);
+const st = await page.evaluate(() => ({status: document.getElementById('status').textContent, hidden: document.getElementById('status').hidden, ready: document.documentElement.classList.contains('gl-ready')}));
+console.log(JSON.stringify(st));
+await page.screenshot({path: '/home/claude/exp/out/loading.png'});
+await browser.close();

@@ -1,0 +1,19 @@
+import math
+scene = bpy.context.scene
+scene.compositing_node_group = None
+S.P.update(exposure=-0.3, floor_spec=0.2, floor_reach=0.35)
+variants = [
+    ('e', dict(glow=22.0, spread=120, rimR=80.0, ll=('RimR', 'RimL'),        pool=(0.025, 0.010, 0.004))),
+    ('f', dict(glow=22.0, spread=120, rimR=80.0, ll=('RimR', 'RimL'),        pool=(0.010, 0.004, 0.0015))),
+    ('g', dict(glow=22.0, spread=120, rimR=80.0, ll=('RimR', 'RimL', 'Fill'), pool=(0.010, 0.004, 0.0015))),
+]
+S.build_materials()
+for tag, v in variants:
+    S.P.update(glow=v['glow'], rimR=v['rimR'], floor_pool=v['pool'])
+    S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+    S.machine_only(scene, v['ll'])
+    bpy.data.lights['PlasmaGlow'].spread = math.radians(v['spread'])
+    S.apply_state(scene, S.CAMS['hero'], aspect=16 / 9)
+    scene.render.resolution_x = 960; scene.render.resolution_y = 540; scene.cycles.samples = 64
+    K.timing_render(scene, os.path.join(HOME, 'out_R_%s.png' % tag))
+print('[kiln] job10 finished', flush=True)

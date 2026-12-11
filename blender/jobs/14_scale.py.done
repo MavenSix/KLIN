@@ -1,0 +1,15 @@
+import math
+scene = bpy.context.scene
+scene.compositing_node_group = None
+S.build_materials(); S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+base = {n: bpy.data.lights[n].energy for n in ('Key', 'Top', 'RimR', 'RimL', 'Fill', 'PlasmaGlow')}
+print('[kiln] base', base, flush=True)
+S.apply_state(scene, dict(S.CAMS['hero']), aspect=16 / 9)
+scene.render.resolution_x = 960; scene.render.resolution_y = 540; scene.cycles.samples = 64
+for f in (0.12, 0.25, 0.45):
+    for n, e in base.items():
+        bpy.data.lights[n].energy = e * f
+    K.timing_render(scene, os.path.join(HOME, 'out_V_%03d.png' % int(f * 100)))
+for n, e in base.items():
+    bpy.data.lights[n].energy = e
+print('[kiln] job14 finished', flush=True)

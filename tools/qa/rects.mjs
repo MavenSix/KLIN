@@ -1,0 +1,10 @@
+import {createRequire} from 'node:module';
+const req = createRequire('/home/claude/repos/cutaway-src/node_modules/x.js');
+const {chromium} = req('playwright');
+const [size] = process.argv.slice(2); const [W,H]=size.split('x').map(Number);
+const b = await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--hide-scrollbars']});
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1})).newPage();
+await p.goto('http://127.0.0.1:8765/index.html',{waitUntil:'load'});
+await p.waitForFunction(()=>window.KILN_SCRUB,null,{timeout:60000});
+console.log(JSON.stringify(await p.evaluate(()=>{const o={};for(const id of ['hero','screen','keys','teardown','rugged','spec','notes']){const r=document.getElementById(id).getBoundingClientRect();o[id]=[Math.round(r.top+scrollY),Math.round(r.height)]}o.doc=document.documentElement.scrollHeight;o.vh=innerHeight;return o})));
+await b.close();

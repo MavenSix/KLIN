@@ -18,6 +18,7 @@ Live and private copies:
 |---|---|---|
 | `cutaway-skill-evaluation.md` | The main record. The first half evaluates the Nyxera0x/cutaway skill. Experiment 1 and Experiment 2 are the two KILN FC-1 builds, with measurements, failures, fixes, and what was and was not checked. | Project doc `claude/cutaway-skill-evaluation.md` |
 | `kiln-fc1-blender-deployment.md` | The Vercel deployment of the Blender version: where it lives, who ran what, what was checked and what was not. | Project doc `claude/kiln-fc1-blender-deployment.md` |
+| `how-it-is-built.md` | How the Blender page is built: pipeline, camera path, render settings, deployment, and what could not be saved. | Written 2026-12-11 from the scripts and saved logs in this repo |
 | `kiln-fc1-checklist-round0.md` | The 13-line numbered checklist with NEVER lines, written before any model code, with the measured values of the two reference images. | Claude's sandbox working notes, `checklist.md` |
 | `evidence/measurements/` | Output of the measuring script for the two references (`m_photo.json`, `m_exploded.json`) and for rounds 1 to 3 of Experiment 1 (`r1_*`, `r2_*`, `r3_*`). | Sandbox |
 | `evidence/qa/contrast/` | Text contrast runs against the rendered frames of the Blender page. `sweep2/` is the last sweep, at seven window sizes. The other files are earlier runs, kept as they were. | Sandbox |
@@ -40,18 +41,19 @@ Found while collecting the files. The docs were not corrected.
 
 Two figures in the evaluation doc do match the saved records: the render times (737 s for 209 frames and 269 s for 84 frames, in `evidence/render/server.log`) and the lowest contrast per window size (in `evidence/qa/contrast/sweep2/`).
 
-## What is not in this folder
+## Where the rest of the KILN FC-1 material went
 
-| Left out | Where it is | Why |
-|---|---|---|
-| The deployed site: `index.html`, 209 WebP frames, `frames.json`, 5 fonts | `~/kiln-blender/kiln-fc1-blender` on Kevin's Mac, and the live address above | Site code and 11.57 MB of images, not documentation |
-| `kiln-fc1-site.zip` (11.4 MB) and `verify_deploy.sh` | `~/kiln-blender` on Kevin's Mac | A copy of the site, and a script |
-| Blender files and stills: `kiln_raw.blend`, `kiln_scene.blend`, `kiln.glb`, the PNG stills, `frames/`, `frames_v2/` | `~/kiln-blender` on Kevin's Mac | Large binaries |
-| Blender code: `kiln_lib.py`, `kiln_scene.py`, `server.py`, the job scripts | `~/kiln-blender` on Kevin's Mac | Code. The evaluation doc names `kiln_lib` and the render server as the pieces worth saving. |
-| three.js model, stage and page source (`laptop.js`, `stage.js`, `still.js`, `page.js`) and about 30 QA and measuring scripts, including `measure.py` | Claude's sandbox for this session only | Code. The evaluation doc says these exist only in the sandbox and will be lost unless saved elsewhere. |
-| Kevin's two reference images | Kevin's uploads in the sandbox, and his own files | Not documentation, and the source and rights of the images are not recorded in the docs |
-| `claude/lore-blender-pipeline-evaluation.md` | Project docs | It evaluates a different design (the LORE Architecture Engine) and only refers to KILN FC-1. It can be added if wanted. |
-| The other project docs: `legendary-build-prompts.md`, `legendary-api-reference.md`, `legendary-gaps-plan.md`, `lore-3d-refocus-plan.md`, `iron-cicada-reference-experiment.md` | Project docs | Two project searches for KILN FC-1 returned nothing from them about this site. They were not read in full. |
+The site, the Blender scripts and files, the three.js model sources and the QA scripts were added to this repo after the docs, in the folders listed in the root README. They are not in `docs/`.
+
+Still left out of the repo:
+
+| Left out | Where it is |
+|---|---|
+| Full-size PNG frames (`frames/`, `frames_v2/`) and the PNG stills (`out_*.png`) | `~/kiln-blender` on Kevin's Mac. The WebP frames that the site serves are in the repo. |
+| `kiln-fc1-site.zip` | `~/kiln-blender` on Kevin's Mac. Its contents are already in the repo. |
+| The built Experiment 1 page (three.js) | The private artifact https://claude.ai/artifact/LbRM89mjDRGq1YFLoWJbc4. Its source is in `model/`. |
+| Kevin's two attached reference images | Kevin's own files |
+| `lore-blender-pipeline-evaluation.md` and the other project docs (`legendary-build-prompts.md`, `legendary-api-reference.md`, `legendary-gaps-plan.md`, `lore-3d-refocus-plan.md`, `iron-cicada-reference-experiment.md`) | The "Upskilling & Experiments" Claude Project. Not added here; they can be if wanted. |
 
 ## Visibility
 

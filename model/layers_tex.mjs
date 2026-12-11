@@ -1,0 +1,17 @@
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const req = createRequire('/home/claude/repos/cutaway-src/node_modules/x.js');
+const {chromium} = req('playwright');
+const [html, outDir] = process.argv.slice(2);
+fs.mkdirSync(outDir, {recursive: true});
+const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--allow-file-access-from-files', '--hide-scrollbars']});
+const page = await browser.newPage();
+page.on('pageerror', (e) => console.error('[page error]', e.message));
+await page.goto(pathToFileURL(html).href);
+const t0 = Date.now();
+const r = await page.evaluate(() => window.RUN());
+r.forEach((d, i) => fs.writeFileSync(path.join(outDir, 'lit_L' + String(i + 1).padStart(2, '0') + '.png'), Buffer.from(d.split(',')[1], 'base64')));
+console.log('layer textures', r.length, 'seconds', ((Date.now() - t0) / 1000).toFixed(1));
+await browser.close();

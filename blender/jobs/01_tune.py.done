@@ -1,0 +1,14 @@
+vs = bpy.context.scene.view_settings
+print('[kiln] view transforms', [i.identifier for i in vs.bl_rna.properties['view_transform'].enum_items], flush=True)
+scene = bpy.context.scene
+def go(tag, P, cam='hero', over=None, w=960, h=540, spp=64):
+    S.P.update(P)
+    S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+    st = dict(S.CAMS[cam]); st.update(over or {})
+    S.apply_state(scene, st, aspect=w / h)
+    scene.render.resolution_x = w; scene.render.resolution_y = h; scene.cycles.samples = spp
+    K.timing_render(scene, os.path.join(HOME, 'out_%s.png' % tag))
+go('A', {})
+go('B', dict(view='Khronos PBR Neutral'))
+go('C', dict(glow=30.0, rimR=160.0, floor_rough=(0.06, 0.14)))
+print('[kiln] job01 finished', flush=True)

@@ -1,0 +1,17 @@
+import math
+scene = bpy.context.scene
+ng = bpy.data.node_groups.get('KilnComp')
+scene.compositing_node_group = ng
+gl = [n for n in ng.nodes if n.bl_idname == 'CompositorNodeGlare'][0]
+for k, v in (('Threshold', 1.0), ('Strength', 0.45), ('Size', 0.6), ('Smoothness', 0.35)):
+    gl.inputs[k].default_value = v
+S.build_materials(); S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+bpy.data.lights['PlasmaGlow'].energy = 1.8
+scene.render.resolution_x = 960; scene.render.resolution_y = 540; scene.cycles.samples = 48
+scene.render.image_settings.color_depth = '8'
+V = [('keysA', 'keys', dict(shift=0.44)), ('keysB', 'keys', dict(shift=0.52)), ('ruggedC', 'rugged', dict(shift=-0.42)), ('ruggedD', 'rugged', dict(shift=-0.5))]
+for name, base, over in V:
+    st = dict(S.CAMS[base]); st.update(over)
+    S.apply_state(scene, st, aspect=16 / 9)
+    K.timing_render(scene, os.path.join(HOME, 'out_Y_%s.png' % name))
+print('[kiln] job21 test finished', flush=True)

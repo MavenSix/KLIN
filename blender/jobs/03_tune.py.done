@@ -1,0 +1,13 @@
+scene = bpy.context.scene
+def go(tag, P, cam='hero', over=None, w=960, h=540, spp=64):
+    S.P.update(P)
+    S.build_stage(scene); S.plasma_light(scene); S.set_view(scene)
+    st = dict(S.CAMS[cam]); st.update(over or {})
+    S.apply_state(scene, st, aspect=w / h)
+    scene.render.resolution_x = w; scene.render.resolution_y = h; scene.cycles.samples = spp
+    K.timing_render(scene, os.path.join(HOME, 'out_%s.png' % tag))
+S.CAMS['macro'] = dict(open=100, explode=0, yaw=-30, cam=(7, 9.5, 13), target=(1, 3.0, 0), fov=30, shift=0.0, shiftY=0.0, fstop=4.5)
+go('I', {}, w=1280, h=720, spp=96)
+go('J', {}, cam='macro', w=1280, h=720, spp=128)
+go('K', {}, cam='screen', w=1280, h=720, spp=96)
+print('[kiln] job03 finished', flush=True)
