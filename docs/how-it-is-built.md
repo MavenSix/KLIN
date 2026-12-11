@@ -72,7 +72,7 @@ The Vercel project `kiln-fc1-blender` (team `brandlessons-projects`) serves the 
 
 - 2026-11-17: first deployment from the Mac folder with the Vercel CLI (`docs/kiln-fc1-blender-deployment.md`).
 - By 2026-12-11 the project builds from this repo: the deployments list shows commits on `main` of `MavenSix/KLIN`. No record checked shows who connected the repo or when. The project's build settings (root directory, output directory, build command) were not read.
-- 2026-12-11: the first push to this repo contained only `docs/` and a one-line README. It deployed to production, and the live URL returned 404 because the repo had no `index.html`. The second commit added the site files and the next deployment, created 275 seconds later by the Vercel API's timestamps, restored the page. Every push to `main` now redeploys production, and the whole repo is served, including `docs/` (a request for `/docs/README.md` returned 200 during the outage).
+- 2026-12-11: the first push to this repo contained only `docs/` and a one-line README. It deployed to production, and the live URL returned 404 because the repo had no `index.html`. The second commit added the site files and the next deployment, created 275 seconds later by the Vercel API's timestamps, restored the page. Every push to `main` now redeploys production, and everything in the repo except the root `README.md` is served. On 2026-12-11 `/docs/README.md`, `/blender/kiln.glb`, `/model/laptop.js` and `/tools/tools_webp.py` returned 200 and `/README.md` returned 404.
 
 ## Checks run again on 2026-12-11
 

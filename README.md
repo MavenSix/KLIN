@@ -37,7 +37,7 @@ then open http://localhost:8000. Rebuilding the frames needs Blender 5.2 on a Ma
 ## Read this before pushing
 
 - Vercel builds this repo. The project `kiln-fc1-blender` deploys every push to `main` to production, from the repo root. On 2026-12-11 a push that had no `index.html` took the live page down until the next deployment finished.
-- The whole repo is served, including `docs/`.
+- Everything in the repo except this README is served at the live URL, including `docs/`, the Blender scripts and the 2.9 MB `blender/kiln.glb` (checked 2026-12-11: those paths returned 200, `/README.md` returned 404).
 - The repo is public.
 - There is no license file. Adding one is Kevin's call.
 
