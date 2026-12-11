@@ -1,0 +1,5 @@
+y:8097     worst 8.13:1 pass need 4.5 "Stage"
+y:8711     worst 8.13:1 pass need 4.5 "Render time"
+y:9325     worst 8.13:1 pass need 4.5 "Page weight"
+y:9939     worst 8.13:1 pass need 4.5 "Not checked"
+y:10056    worst 8.13:1 pass need 4.5 "Open"

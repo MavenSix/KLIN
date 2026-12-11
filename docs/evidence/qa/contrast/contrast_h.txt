@@ -1,0 +1,7 @@
+hero       worst 1.65:1 FAIL need 4.5 "Concept render. Field comput"
+screen     worst 1.01:1 FAIL need 4.5 "The panel is a grid of 640 b"
+keys       worst 1.45:1 FAIL need 4.5 "Six rows at a 1.1 cm pitch. "
+tear:0.4   worst 1.15:1 FAIL need 4.5 "Panel"
+rugged     worst 1.19:1 FAIL need 4.5 "The left edge carries a groo"
+spec       worst 1.82:1 FAIL need 4.5 "Undefined"
+notes      worst 1.51:1 FAIL need 4.5 "Roughness varies by noise on"

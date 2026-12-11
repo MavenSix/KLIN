@@ -1,0 +1,5 @@
+y:8070     worst 8.14:1 pass need 4.5 "Stage"
+y:8684     worst 8.13:1 pass need 4.5 "Method"
+y:9298     worst 8.13:1 pass need 4.5 "Page weight"
+y:9912     worst 8.13:1 pass need 4.5 "Checked"
+y:10247    worst 8.13:1 pass need 4.5 "Not checked"

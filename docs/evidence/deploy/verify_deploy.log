@@ -1,0 +1,14 @@
+root 200 43782B text/html; charset=utf-8
+index sha1 (live, unauthenticated):
+da457ee6c8c6d4d5a3bc2efdea0433c78db3b539  -
+frames status counts:
+ 209 200
+frames.json 200 77896B
+barlow-condensed-latin-600-normal.woff2 200
+barlow-condensed-latin-700-normal.woff2 200
+barlow-latin-400-normal.woff2 200
+barlow-latin-500-normal.woff2 200
+barlow-latin-600-normal.woff2 200
+frame f0100 live vs local sha1:
+808965b1db8356227c6e9303cd67235e5656f541  -
+808965b1db8356227c6e9303cd67235e5656f541  ../frames/f0100.webp

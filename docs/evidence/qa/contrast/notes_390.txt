@@ -1,0 +1,7 @@
+y:8964     worst 8.13:1 pass need 4.5 "Stage"
+y:9639     worst 8.13:1 pass need 4.5 "Method"
+y:10314    worst 8.13:1 pass need 4.5 "Surface"
+y:10989    worst 8.13:1 pass need 4.5 "Page weight"
+y:11664    worst 8.13:1 pass need 4.5 "Not checked"
+y:12339    worst 8.13:1 pass need 4.5 "Open"
+y:12891    worst 8.99:1 pass need 4.5 "Concept only. There is no KI"

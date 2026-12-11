@@ -1,0 +1,37 @@
+{
+ "path": "/mnt/user-data/uploads/19fbc346-image.png",
+ "image": [
+  1312,
+  1199
+ ],
+ "bg_rgb": [
+  254,
+  254,
+  254
+ ],
+ "bbox": [
+  218,
+  7,
+  941,
+  1192
+ ],
+ "bbox_aspect_w_over_h": 0.789,
+ "bbox_share_of_frame": 0.713,
+ "fill_ratio": 0.686,
+ "dark_share_in_bbox": 0.335,
+ "dark_share_in_object": 0.487,
+ "light_share_in_object": 0.21,
+ "vivid_share_in_object": 0.0311,
+ "dark_centroid_xy": [
+  0.47,
+  0.517
+ ],
+ "light_centroid_xy": [
+  0.528,
+  0.627
+ ],
+ "vivid_centroid_xy": [
+  0.556,
+  0.502
+ ]
+}

@@ -1,0 +1,5 @@
+nojs: screenshots taken
+all-blocked: {"cls":"js fail","status":"The frames did not load. The text is all here, but the render is missing.","hidden":false,"loaded":0,"failed":11}
+odd-frames-blocked: {"cls":"js ready","status":"Loading frames 105 of 209","loaded":105,"failed":36}
+odd blocked shown at f101: {"shown":95.83791092092517,"cls":"js ready"}
+slow (300 ms/frame) at 1.5 s: {"status":"Loading frames 30 of 209","hidden":false,"cls":"js ready"}

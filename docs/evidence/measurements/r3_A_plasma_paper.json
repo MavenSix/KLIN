@@ -1,0 +1,37 @@
+{
+ "path": "/home/claude/exp/out/r3/r3_A_plasma_paper.png",
+ "image": [
+  1000,
+  1000
+ ],
+ "bg_rgb": [
+  198,
+  202,
+  205
+ ],
+ "bbox": [
+  105,
+  13,
+  686,
+  904
+ ],
+ "bbox_aspect_w_over_h": 0.759,
+ "bbox_share_of_frame": 0.62,
+ "fill_ratio": 0.459,
+ "dark_share_in_bbox": 0.407,
+ "dark_share_in_object": 0.886,
+ "light_share_in_object": 0.1,
+ "vivid_share_in_object": 0.0177,
+ "dark_centroid_xy": [
+  0.399,
+  0.481
+ ],
+ "light_centroid_xy": [
+  0.576,
+  0.58
+ ],
+ "vivid_centroid_xy": [
+  0.36,
+  0.39
+ ]
+}

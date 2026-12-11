@@ -1,0 +1,4 @@
+y:9284     worst 8.13:1 pass need 4.5 "Render time"
+y:10004    worst 8.13:1 pass need 4.5 "Method"
+y:10724    worst 8.13:1 pass need 4.5 "Checked"
+y:11329    worst 8.13:1 pass need 4.5 "Not checked"

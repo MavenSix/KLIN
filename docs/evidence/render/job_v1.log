@@ -1,0 +1,17 @@
+00:00.505  blend            | Read blend: "/Users/mavensix/kiln-blender/kiln_raw.blend"
+/Users/mavensix/kiln-blender/job_v1.py:12: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world = w; w.use_nodes = True
+/Users/mavensix/kiln-blender/job_v1.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat = bpy.data.materials.new('floor'); mat.use_nodes = True
+02:33.519  render           | Saved: '/Users/mavensix/kiln-blender/v1_hero.png'
+BlenderMCP: cannot start server in background mode (blender -b) - commands would never execute
+BlenderMCP: run Blender with a GUI, or use a virtual display: xvfb-run -a blender
+BlenderMCP addon registered
+Reloading external rigs...
+Reloading external metarigs...
+[kiln] render seconds 153.0 -> /Users/mavensix/kiln-blender/v1_hero.png
+BlenderMCP server stopped
+BlenderMCP addon unregistered
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 01:35:57)
+
+Blender quit

@@ -1,0 +1,21 @@
+00:00.544  blend            | Read blend: "/Users/mavensix/kiln-blender/kiln_raw.blend"
+01:07.663  render           | Saved: '/Users/mavensix/kiln-blender/v2_warm.png'
+BlenderMCP: cannot start server in background mode (blender -b) - commands would never execute
+BlenderMCP: run Blender with a GUI, or use a virtual display: xvfb-run -a blender
+BlenderMCP addon registered
+Reloading external rigs...
+Reloading external metarigs...
+[kiln] pose parity worst abs diff (m): 0.0
+[kiln] perturb check lid z diff (m): 0.09300000220537186
+[kiln] view AgX | look None | looks ['NONE']
+[kiln] scene built in 0.1s
+Info: Saved as "kiln_scene.blend"
+[kiln] render seconds 67.0 -> /Users/mavensix/kiln-blender/v2_warm.png
+01:09.873  render           | Saved: '/Users/mavensix/kiln-blender/v2_hero.png'
+[kiln] render seconds 2.2 -> /Users/mavensix/kiln-blender/v2_hero.png
+[kiln] done total 69.3s
+BlenderMCP server stopped
+BlenderMCP addon unregistered
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 01:35:57)
+
+Blender quit

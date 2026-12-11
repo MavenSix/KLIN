@@ -1,0 +1,37 @@
+{
+ "path": "/home/claude/exp/out/r1/r1_B_plasma.png",
+ "image": [
+  1000,
+  1000
+ ],
+ "bg_rgb": [
+  203,
+  204,
+  206
+ ],
+ "bbox": [
+  135,
+  120,
+  659,
+  880
+ ],
+ "bbox_aspect_w_over_h": 0.749,
+ "bbox_share_of_frame": 0.58,
+ "fill_ratio": 0.626,
+ "dark_share_in_bbox": 0.03,
+ "dark_share_in_object": 0.048,
+ "light_share_in_object": 0.637,
+ "vivid_share_in_object": 0.0621,
+ "dark_centroid_xy": [
+  0.286,
+  0.833
+ ],
+ "light_centroid_xy": [
+  0.524,
+  0.465
+ ],
+ "vivid_centroid_xy": [
+  0.573,
+  0.152
+ ]
+}

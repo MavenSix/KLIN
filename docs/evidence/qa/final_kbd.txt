@@ -1,0 +1,26 @@
+23 tab stops
+{"tag":"A","txt":"Skip to content","outline":"solid 3px","w":146,"h":43,"y":0}
+{"tag":"A","txt":"KILN FC-1 Concept","outline":"solid 3px","w":160,"h":44,"y":0}
+{"tag":"A","txt":"Machine","outline":"solid 3px","w":80,"h":44,"y":0}
+{"tag":"A","txt":"Screen","outline":"solid 3px","w":73,"h":44,"y":0}
+{"tag":"A","txt":"Keys","outline":"solid 3px","w":53,"h":44,"y":0}
+{"tag":"A","txt":"Teardown","outline":"solid 3px","w":96,"h":44,"y":0}
+{"tag":"A","txt":"Rugged","outline":"solid 3px","w":73,"h":44,"y":0}
+{"tag":"A","txt":"Spec","outline":"solid 3px","w":53,"h":44,"y":0}
+{"tag":"A","txt":"Notes","outline":"solid 3px","w":63,"h":44,"y":0}
+{"tag":"A","txt":"Take it apart","outline":"solid 3px","w":165,"h":52,"y":0}
+{"tag":"BUTTON","txt":"01BezelFront frame wit","outline":"solid 3px","w":510,"h":43,"y":0}
+{"tag":"BUTTON","txt":"02GlassCover glass. Th","outline":"solid 3px","w":510,"h":43,"y":0}
+{"tag":"BUTTON","txt":"03PanelA dark slab und","outline":"solid 3px","w":510,"h":43,"y":0}
+{"tag":"BUTTON","txt":"04Backlight sheetDiffu","outline":"solid 3px","w":510,"h":43,"y":0}
+{"tag":"BUTTON","txt":"05Display boardDriver ","outline":"solid 3px","w":510,"h":43,"y":0}
+{"tag":"BUTTON","txt":"06Lid shellBack plate ","outline":"solid 3px","w":510,"h":43,"y":2}
+{"tag":"BUTTON","txt":"07Hinge18.8 cm barrel ","outline":"solid 3px","w":510,"h":43,"y":2}
+{"tag":"BUTTON","txt":"08KeyboardBase plate a","outline":"solid 3px","w":510,"h":43,"y":2}
+{"tag":"BUTTON","txt":"09DeckTop plate with t","outline":"solid 3px","w":510,"h":43,"y":2}
+{"tag":"BUTTON","txt":"10ShieldMetal plate wi","outline":"solid 3px","w":510,"h":43,"y":2}
+{"tag":"BUTTON","txt":"11MainboardCircuit boa","outline":"solid 3px","w":510,"h":43,"y":4}
+{"tag":"BUTTON","txt":"12BayA battery pack an","outline":"solid 3px","w":510,"h":43,"y":4}
+{"tag":"BUTTON","txt":"13ChassisTray with 8 s","outline":"solid 3px","w":510,"h":43,"y":4}
+after Enter on layer 8: {"shown":137.49857549857552,"target":137.5,"current":"Keyboard","focus":"08KeyboardBase plate"}
+focusables under 24px: []

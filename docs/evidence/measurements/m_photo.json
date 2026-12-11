@@ -1,0 +1,37 @@
+{
+ "path": "/mnt/user-data/uploads/9f81daad-image.png",
+ "image": [
+  1176,
+  1178
+ ],
+ "bg_rgb": [
+  188,
+  196,
+  202
+ ],
+ "bbox": [
+  0,
+  54,
+  1129,
+  1061
+ ],
+ "bbox_aspect_w_over_h": 1.064,
+ "bbox_share_of_frame": 0.865,
+ "fill_ratio": 0.572,
+ "dark_share_in_bbox": 0.317,
+ "dark_share_in_object": 0.554,
+ "light_share_in_object": 0.131,
+ "vivid_share_in_object": 0.0056,
+ "dark_centroid_xy": [
+  0.455,
+  0.485
+ ],
+ "light_centroid_xy": [
+  0.429,
+  0.677
+ ],
+ "vivid_centroid_xy": [
+  0.81,
+  0.574
+ ]
+}

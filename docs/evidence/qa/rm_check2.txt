@@ -1,0 +1,3 @@
+positions 25 distinct frames shown 14
+non-integer shown values: 0
+[0,22,44,62,103,106,115,124,133,142,151,160,186,208]

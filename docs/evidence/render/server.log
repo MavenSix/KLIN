@@ -1,0 +1,1163 @@
+00:00.570  blend            | Read blend: "/Users/mavensix/kiln-blender/kiln_raw.blend"
+BlenderMCP: cannot start server in background mode (blender -b) - commands would never execute
+BlenderMCP: run Blender with a GUI, or use a virtual display: xvfb-run -a blender
+BlenderMCP addon registered
+Reloading external rigs...
+Reloading external metarigs...
+[srv] ready
+[srv] job 00_setup.py
+[kiln] setup done
+[srv] done 00_setup.py 0.1s
+[srv] job 01_tune.py
+[kiln] view transforms ['NONE']
+00:44.252  render           | Saved: '/Users/mavensix/kiln-blender/out_A.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/out_A.png
+00:45.564  render           | Saved: '/Users/mavensix/kiln-blender/out_B.png'
+[kiln] render seconds 1.2 -> /Users/mavensix/kiln-blender/out_B.png
+00:46.688  render           | Saved: '/Users/mavensix/kiln-blender/out_C.png'
+[kiln] render seconds 1.1 -> /Users/mavensix/kiln-blender/out_C.png
+[kiln] job01 finished
+[srv] done 01_tune.py 6.9s
+[srv] job 02_tune.py
+02:11.579  render           | Saved: '/Users/mavensix/kiln-blender/out_D.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/out_D.png
+02:12.559  render           | Saved: '/Users/mavensix/kiln-blender/out_E.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_E.png
+02:15.988  render           | Saved: '/Users/mavensix/kiln-blender/out_F.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/out_F.png
+02:17.040  render           | Saved: '/Users/mavensix/kiln-blender/out_G.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_G.png
+02:17.847  render           | Saved: '/Users/mavensix/kiln-blender/out_H.png'
+[kiln] render seconds 0.8 -> /Users/mavensix/kiln-blender/out_H.png
+[kiln] job02 finished
+[srv] done 02_tune.py 9.2s
+[srv] job 03_tune.py
+03:56.390  render           | Saved: '/Users/mavensix/kiln-blender/out_I.png'
+[kiln] render seconds 4.2 -> /Users/mavensix/kiln-blender/out_I.png
+04:02.311  render           | Saved: '/Users/mavensix/kiln-blender/out_J.png'
+[kiln] render seconds 5.9 -> /Users/mavensix/kiln-blender/out_J.png
+04:04.272  render           | Saved: '/Users/mavensix/kiln-blender/out_K.png'
+[kiln] render seconds 1.9 -> /Users/mavensix/kiln-blender/out_K.png
+[kiln] job03 finished
+[srv] done 03_tune.py 12.1s
+[srv] job 04_tune.py
+05:35.196  render           | Saved: '/Users/mavensix/kiln-blender/out_L1.png'
+[kiln] render seconds 7.5 -> /Users/mavensix/kiln-blender/out_L1.png
+05:38.040  render           | Saved: '/Users/mavensix/kiln-blender/out_L2.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/out_L2.png
+05:45.011  render           | Saved: '/Users/mavensix/kiln-blender/out_M.png'
+[kiln] render seconds 6.9 -> /Users/mavensix/kiln-blender/out_M.png
+05:52.830  render           | Saved: '/Users/mavensix/kiln-blender/out_N.png'
+[kiln] render seconds 7.7 -> /Users/mavensix/kiln-blender/out_N.png
+05:55.280  render           | Saved: '/Users/mavensix/kiln-blender/out_O.png'
+[kiln] render seconds 2.3 -> /Users/mavensix/kiln-blender/out_O.png
+[kiln] job04 finished
+[srv] done 04_tune.py 27.8s
+[srv] job 05_comp.py
+[kiln] has compositing_node_group: True | use_nodes: True
+Traceback (most recent call last):
+  File "/Users/mavensix/kiln-blender/jobs/05_comp.py", line 14, in <module>
+    print('[kiln] glare types:', [i.identifier for i in gl.bl_rna.properties['glare_type'].enum_items], flush=True)
+                                                        ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "glare_type" not found'
+Traceback (most recent call last):
+  File "/Users/mavensix/kiln-blender/jobs/05_comp.py", line 14, in <module>
+    print('[kiln] glare types:', [i.identifier for i in gl.bl_rna.properties['glare_type'].enum_items], flush=True)
+                                                        ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "glare_type" not found'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mavensix/kiln-blender/server.py", line 15, in <module>
+    exec(compile(open(f).read(), f, 'exec'), G)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mavensix/kiln-blender/jobs/05_comp.py", line 21, in <module>
+    traceback.print_exc(); sys.stdout.flush()
+                           ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+[srv] done 05_comp.py 0.0s
+[srv] job 06_comp.py
+[kiln] glare in: Image RGBA (1.0, 1.0, 1.0, 1.0) 
+[kiln] glare in: Type MENU ('S', 't', 'r', 'e', 'a', 'k', 's') []
+[kiln] glare in: Quality MENU ('M', 'e', 'd', 'i', 'u', 'm') []
+[kiln] glare in: Threshold VALUE 1.0 
+[kiln] glare in: Smoothness VALUE 0.10000000149011612 
+[kiln] glare in: Clamp BOOLEAN False 
+[kiln] glare in: Maximum VALUE 10.0 
+[kiln] glare in: Strength VALUE 1.0 
+[kiln] glare in: Saturation VALUE 1.0 
+[kiln] glare in: Tint RGBA (1.0, 1.0, 1.0, 1.0) 
+[kiln] glare in: Size VALUE 0.5 
+[kiln] glare in: Streaks INT 4 
+[kiln] glare in: Streaks Angle VALUE 0.0 
+[kiln] glare in: Iterations INT 3 
+[kiln] glare in: Fade VALUE 0.8999999761581421 
+[kiln] glare in: Color Modulation VALUE 0.25 
+[kiln] glare in: Diagonal BOOLEAN True 
+[kiln] glare in: Sun Position VECTOR (0.5, 0.5) 
+[kiln] glare in: Jitter VALUE 0.0 
+[kiln] glare in: Kernel Data Type MENU ('F', 'l', 'o', 'a', 't') []
+[kiln] glare in: Kernel VALUE 0.0 
+[kiln] glare in: Kernel RGBA (0.800000011920929, 0.800000011920929, 0.800000011920929, 1.0) 
+[kiln] glare outs: [('Image', 'RGBA'), ('Glare', 'RGBA'), ('Highlights', 'RGBA')]
+[kiln] groupout ins: [('Image', 'RGBA'), ('', 'CUSTOM')]
+[kiln] rl outs: ['Image', 'Alpha', 'Noisy Image']
+[srv] done 06_comp.py 0.0s
+[srv] job 07_bloom.py
+[kiln] first glare inputs: [('Image', 'RGBA'), ('Type', 'MENU'), ('Quality', 'MENU'), ('Threshold', 'VALUE'), ('Smoothness', 'VALUE'), ('Clamp', 'BOOLEAN')]
+[kiln] Type ok -> Bloom
+[kiln] compositing group assigned: KilnComp
+09:03.290  render           | Saved: '/Users/mavensix/kiln-blender/out_P_bloom.png'
+[kiln] render seconds 11.1 -> /Users/mavensix/kiln-blender/out_P_bloom.png
+09:05.531  render           | Saved: '/Users/mavensix/kiln-blender/out_P_nobloom.png'
+[kiln] render seconds 2.2 -> /Users/mavensix/kiln-blender/out_P_nobloom.png
+[kiln] job07 finished
+[srv] done 07_bloom.py 13.5s
+[srv] job 08_bezel.py
+11:59.472  render           | Saved: '/Users/mavensix/kiln-blender/out_Q_a.png'
+[kiln] render seconds 8.3 -> /Users/mavensix/kiln-blender/out_Q_a.png
+12:00.542  render           | Saved: '/Users/mavensix/kiln-blender/out_Q_b.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_Q_b.png
+12:01.621  render           | Saved: '/Users/mavensix/kiln-blender/out_Q_c.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_Q_c.png
+12:02.742  render           | Saved: '/Users/mavensix/kiln-blender/out_Q_d.png'
+[kiln] render seconds 1.1 -> /Users/mavensix/kiln-blender/out_Q_d.png
+[kiln] job08 finished
+[srv] done 08_bezel.py 11.8s
+[srv] job 09_probe.py
+[kiln] OBJ kiln/lid/bezel/accentHot_4 ['accentHot'] dims_cm (0.01, 0.0, 0.01)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i354 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i355 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i356 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i357 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i358 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i359 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i360 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i361 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i362 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i363 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i364 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i365 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i366 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i367 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i368 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__dark__i369 ['dark'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i370 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i371 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i372 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i373 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i374 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i375 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i376 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i377 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i378 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i379 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i380 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__rubber__i381 ['rubber'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i346 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i347 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i348 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i349 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i350 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i351 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i352 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/bezel__screw__i353 ['screw'] dims_cm (0.0, 0.0, 0.0)
+[kiln] OBJ kiln/lid/bezel/dark_23 ['dark'] dims_cm (0.21, 0.01, 0.18)
+[kiln] OBJ kiln/lid/bezel/decal_badge ['decal_badge'] dims_cm (0.03, 0.0, 0.01)
+[kiln] OBJ kiln/lid/bezel/decal_fc ['decal_fc'] dims_cm (0.02, 0.0, 0.01)
+[kiln] OBJ kiln/lid/bezel/decal_wordmark ['decal_wordmark'] dims_cm (0.04, 0.0, 0.01)
+[kiln] OBJ kiln/base/chassis/Node_33/glassDark_1 ['glassDark'] dims_cm (0.04, 0.04, 0.0)
+[kiln] OBJ kiln/base/deck/glassDark_2 ['glassDark'] dims_cm (0.02, 0.02, 0.0)
+[kiln] OBJ kiln/lid/glass/glassDark_3 ['glassDark'] dims_cm (0.17, 0.0, 0.13)
+[kiln] OBJ kiln/lid/glass/screen ['screen'] dims_cm (0.16, 0.0, 0.12)
+[kiln] dark base (0.800000011920929, 0.800000011920929, 0.800000011920929, 1.0) rough 0.5
+[kiln] job09 finished
+[srv] done 09_probe.py 0.0s
+[srv] job 10_ll.py
+14:40.761  render           | Saved: '/Users/mavensix/kiln-blender/out_R_e.png'
+[kiln] render seconds 14.5 -> /Users/mavensix/kiln-blender/out_R_e.png
+14:42.099  render           | Saved: '/Users/mavensix/kiln-blender/out_R_f.png'
+[kiln] render seconds 1.2 -> /Users/mavensix/kiln-blender/out_R_f.png
+14:43.396  render           | Saved: '/Users/mavensix/kiln-blender/out_R_g.png'
+[kiln] render seconds 1.2 -> /Users/mavensix/kiln-blender/out_R_g.png
+[kiln] job10 finished
+[srv] done 10_ll.py 17.3s
+[srv] job 11_iso.py
+[kiln] energies {'Key': 7.0, 'Top': 1.5, 'RimR': 80.0, 'RimL': 60.0, 'Fill': 1.5, 'PlasmaGlow': 40.0}
+15:39.703  render           | Saved: '/Users/mavensix/kiln-blender/out_S_Key.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/out_S_Key.png
+15:40.632  render           | Saved: '/Users/mavensix/kiln-blender/out_S_Top.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_S_Top.png
+15:41.558  render           | Saved: '/Users/mavensix/kiln-blender/out_S_RimR.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_S_RimR.png
+15:42.512  render           | Saved: '/Users/mavensix/kiln-blender/out_S_RimL.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_S_RimL.png
+15:43.403  render           | Saved: '/Users/mavensix/kiln-blender/out_S_Fill.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_S_Fill.png
+15:44.287  render           | Saved: '/Users/mavensix/kiln-blender/out_S_PlasmaGlow.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_S_PlasmaGlow.png
+15:45.155  render           | Saved: '/Users/mavensix/kiln-blender/out_S_none.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_S_none.png
+[kiln] job11 finished
+[srv] done 11_iso.py 9.0s
+[srv] job 12_look.py
+17:00.516  render           | Saved: '/Users/mavensix/kiln-blender/out_T_hero.png'
+[kiln] render seconds 5.0 -> /Users/mavensix/kiln-blender/out_T_hero.png
+17:03.497  render           | Saved: '/Users/mavensix/kiln-blender/out_T_keys.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/out_T_keys.png
+17:05.473  render           | Saved: '/Users/mavensix/kiln-blender/out_T_tear1.png'
+[kiln] render seconds 2.0 -> /Users/mavensix/kiln-blender/out_T_tear1.png
+17:07.204  render           | Saved: '/Users/mavensix/kiln-blender/out_T_rugged.png'
+[kiln] render seconds 1.7 -> /Users/mavensix/kiln-blender/out_T_rugged.png
+[kiln] job12 finished
+[srv] done 12_look.py 11.8s
+[srv] job 13_balance.py
+19:03.204  render           | Saved: '/Users/mavensix/kiln-blender/out_U_hero.png'
+[kiln] render seconds 8.9 -> /Users/mavensix/kiln-blender/out_U_hero.png
+19:06.535  render           | Saved: '/Users/mavensix/kiln-blender/out_U_keys.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/out_U_keys.png
+[kiln] job13 finished
+[srv] done 13_balance.py 12.4s
+[srv] job 14_scale.py
+[kiln] base {'Key': 320.0, 'Top': 36.0, 'RimR': 19.0, 'RimL': 49.0, 'Fill': 12.0, 'PlasmaGlow': 55.0}
+20:08.190  render           | Saved: '/Users/mavensix/kiln-blender/out_V_012.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/out_V_012.png
+20:09.162  render           | Saved: '/Users/mavensix/kiln-blender/out_V_025.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_V_025.png
+20:10.128  render           | Saved: '/Users/mavensix/kiln-blender/out_V_045.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_V_045.png
+[kiln] job14 finished
+[srv] done 14_scale.py 5.6s
+[srv] job 15_chapters.py
+21:17.874  render           | Saved: '/Users/mavensix/kiln-blender/out_W_hero.png'
+[kiln] render seconds 4.6 -> /Users/mavensix/kiln-blender/out_W_hero.png
+21:19.855  render           | Saved: '/Users/mavensix/kiln-blender/out_W_screen.png'
+[kiln] render seconds 2.0 -> /Users/mavensix/kiln-blender/out_W_screen.png
+21:22.691  render           | Saved: '/Users/mavensix/kiln-blender/out_W_keys.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/out_W_keys.png
+21:24.547  render           | Saved: '/Users/mavensix/kiln-blender/out_W_tear0.png'
+[kiln] render seconds 1.8 -> /Users/mavensix/kiln-blender/out_W_tear0.png
+21:26.628  render           | Saved: '/Users/mavensix/kiln-blender/out_W_tear1.png'
+[kiln] render seconds 2.1 -> /Users/mavensix/kiln-blender/out_W_tear1.png
+21:28.339  render           | Saved: '/Users/mavensix/kiln-blender/out_W_rugged.png'
+[kiln] render seconds 1.7 -> /Users/mavensix/kiln-blender/out_W_rugged.png
+21:30.297  render           | Saved: '/Users/mavensix/kiln-blender/out_W_spec.png'
+[kiln] render seconds 1.9 -> /Users/mavensix/kiln-blender/out_W_spec.png
+[kiln] job15 finished
+[srv] done 15_chapters.py 17.2s
+[srv] job 16_glow.py
+22:33.576  render           | Saved: '/Users/mavensix/kiln-blender/out_X_g06_hero.png'
+[kiln] render seconds 4.6 -> /Users/mavensix/kiln-blender/out_X_g06_hero.png
+22:34.879  render           | Saved: '/Users/mavensix/kiln-blender/out_X_g06_keys.png'
+[kiln] render seconds 1.3 -> /Users/mavensix/kiln-blender/out_X_g06_keys.png
+22:35.875  render           | Saved: '/Users/mavensix/kiln-blender/out_X_g06_spec.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_X_g06_spec.png
+22:36.835  render           | Saved: '/Users/mavensix/kiln-blender/out_X_g16_hero.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_X_g16_hero.png
+22:38.040  render           | Saved: '/Users/mavensix/kiln-blender/out_X_g16_keys.png'
+[kiln] render seconds 1.2 -> /Users/mavensix/kiln-blender/out_X_g16_keys.png
+22:39.015  render           | Saved: '/Users/mavensix/kiln-blender/out_X_g16_spec.png'
+[kiln] render seconds 1.0 -> /Users/mavensix/kiln-blender/out_X_g16_spec.png
+[kiln] job16 finished
+[srv] done 16_glow.py 10.2s
+[srv] job 20_seq.py
+[kiln] seq frames 209 anchors [0, 22, 44, 62, 102, 162, 186, 208]
+[kiln] seq pass1 3.5s
+26:31.957  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0000.png'
+[kiln] render seconds 13.3 -> /Users/mavensix/kiln-blender/frames/f0000.png
+[kiln] seq 1/209 li=-1  avg 13.3s
+26:35.244  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0001.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0001.png
+[kiln] seq 2/209 li=-1  avg 8.3s
+26:38.696  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0002.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0002.png
+[kiln] seq 3/209 li=-1  avg 6.7s
+26:42.031  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0003.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0003.png
+[kiln] seq 4/209 li=-1  avg 5.8s
+26:45.356  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0004.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0004.png
+[kiln] seq 5/209 li=-1  avg 5.3s
+26:48.755  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0005.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0005.png
+[kiln] seq 6/209 li=-1  avg 5.0s
+26:52.091  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0006.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0006.png
+[kiln] seq 7/209 li=-1  avg 4.8s
+26:55.514  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0007.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0007.png
+[kiln] seq 8/209 li=-1  avg 4.6s
+26:59.034  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0008.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames/f0008.png
+[kiln] seq 9/209 li=-1  avg 4.5s
+27:02.879  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0009.png'
+[kiln] render seconds 3.8 -> /Users/mavensix/kiln-blender/frames/f0009.png
+[kiln] seq 10/209 li=-1  avg 4.4s
+27:06.905  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0010.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0010.png
+[kiln] seq 11/209 li=-1  avg 4.4s
+27:12.960  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0011.png'
+[kiln] render seconds 6.0 -> /Users/mavensix/kiln-blender/frames/f0011.png
+[kiln] seq 12/209 li=-1  avg 4.5s
+27:17.317  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0012.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0012.png
+[kiln] seq 13/209 li=-1  avg 4.5s
+27:21.818  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0013.png'
+[kiln] render seconds 4.5 -> /Users/mavensix/kiln-blender/frames/f0013.png
+[kiln] seq 14/209 li=-1  avg 4.5s
+27:25.905  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0014.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0014.png
+[kiln] seq 15/209 li=-1  avg 4.4s
+27:29.598  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0015.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames/f0015.png
+[kiln] seq 16/209 li=-1  avg 4.4s
+27:34.455  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0016.png'
+[kiln] render seconds 4.8 -> /Users/mavensix/kiln-blender/frames/f0016.png
+[kiln] seq 17/209 li=-1  avg 4.4s
+27:38.114  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0017.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames/f0017.png
+[kiln] seq 18/209 li=-1  avg 4.4s
+27:41.665  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0018.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames/f0018.png
+[kiln] seq 19/209 li=-1  avg 4.3s
+27:45.093  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0019.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0019.png
+[kiln] seq 20/209 li=-1  avg 4.3s
+27:48.230  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0020.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0020.png
+[kiln] seq 21/209 li=-1  avg 4.2s
+27:51.717  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0021.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames/f0021.png
+[kiln] seq 22/209 li=-1  avg 4.2s
+27:54.966  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0022.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0022.png
+[kiln] seq 23/209 li=-1  avg 4.1s
+27:58.220  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0023.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0023.png
+[kiln] seq 24/209 li=-1  avg 4.1s
+28:01.396  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0024.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0024.png
+[kiln] seq 25/209 li=-1  avg 4.1s
+28:05.185  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0025.png'
+[kiln] render seconds 3.8 -> /Users/mavensix/kiln-blender/frames/f0025.png
+[kiln] seq 26/209 li=-1  avg 4.1s
+28:08.779  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0026.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames/f0026.png
+[kiln] seq 27/209 li=-1  avg 4.0s
+28:12.225  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0027.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0027.png
+[kiln] seq 28/209 li=-1  avg 4.0s
+28:16.021  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0028.png'
+[kiln] render seconds 3.8 -> /Users/mavensix/kiln-blender/frames/f0028.png
+[kiln] seq 29/209 li=-1  avg 4.0s
+28:20.226  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0029.png'
+[kiln] render seconds 4.2 -> /Users/mavensix/kiln-blender/frames/f0029.png
+[kiln] seq 30/209 li=-1  avg 4.0s
+28:24.167  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0030.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames/f0030.png
+[kiln] seq 31/209 li=-1  avg 4.0s
+28:28.218  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0031.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0031.png
+[kiln] seq 32/209 li=-1  avg 4.0s
+28:32.300  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0032.png'
+[kiln] render seconds 4.1 -> /Users/mavensix/kiln-blender/frames/f0032.png
+[kiln] seq 33/209 li=-1  avg 4.0s
+28:36.605  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0033.png'
+[kiln] render seconds 4.3 -> /Users/mavensix/kiln-blender/frames/f0033.png
+[kiln] seq 34/209 li=-1  avg 4.0s
+28:41.284  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0034.png'
+[kiln] render seconds 4.6 -> /Users/mavensix/kiln-blender/frames/f0034.png
+[kiln] seq 35/209 li=-1  avg 4.0s
+28:47.025  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0035.png'
+[kiln] render seconds 5.7 -> /Users/mavensix/kiln-blender/frames/f0035.png
+[kiln] seq 36/209 li=-1  avg 4.1s
+28:52.585  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0036.png'
+[kiln] render seconds 5.3 -> /Users/mavensix/kiln-blender/frames/f0036.png
+[kiln] seq 37/209 li=-1  avg 4.1s
+28:57.943  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0037.png'
+[kiln] render seconds 5.3 -> /Users/mavensix/kiln-blender/frames/f0037.png
+[kiln] seq 38/209 li=-1  avg 4.1s
+29:06.793  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0038.png'
+[kiln] render seconds 8.9 -> /Users/mavensix/kiln-blender/frames/f0038.png
+[kiln] seq 39/209 li=-1  avg 4.3s
+29:13.773  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0039.png'
+[kiln] render seconds 6.6 -> /Users/mavensix/kiln-blender/frames/f0039.png
+[kiln] seq 40/209 li=-1  avg 4.3s
+29:18.785  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0040.png'
+[kiln] render seconds 5.0 -> /Users/mavensix/kiln-blender/frames/f0040.png
+[kiln] seq 41/209 li=-1  avg 4.3s
+29:24.809  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0041.png'
+[kiln] render seconds 5.9 -> /Users/mavensix/kiln-blender/frames/f0041.png
+[kiln] seq 42/209 li=-1  avg 4.4s
+29:29.811  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0042.png'
+[kiln] render seconds 4.9 -> /Users/mavensix/kiln-blender/frames/f0042.png
+[kiln] seq 43/209 li=-1  avg 4.4s
+29:35.168  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0043.png'
+[kiln] render seconds 5.2 -> /Users/mavensix/kiln-blender/frames/f0043.png
+[kiln] seq 44/209 li=-1  avg 4.4s
+29:40.131  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0044.png'
+[kiln] render seconds 4.9 -> /Users/mavensix/kiln-blender/frames/f0044.png
+[kiln] seq 45/209 li=-1  avg 4.4s
+29:45.026  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0045.png'
+[kiln] render seconds 4.8 -> /Users/mavensix/kiln-blender/frames/f0045.png
+[kiln] seq 46/209 li=-1  avg 4.4s
+29:49.481  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0046.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames/f0046.png
+[kiln] seq 47/209 li=-1  avg 4.4s
+29:53.842  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0047.png'
+[kiln] render seconds 4.3 -> /Users/mavensix/kiln-blender/frames/f0047.png
+[kiln] seq 48/209 li=-1  avg 4.4s
+29:58.097  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0048.png'
+[kiln] render seconds 4.2 -> /Users/mavensix/kiln-blender/frames/f0048.png
+[kiln] seq 49/209 li=-1  avg 4.4s
+30:02.323  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0049.png'
+[kiln] render seconds 4.2 -> /Users/mavensix/kiln-blender/frames/f0049.png
+[kiln] seq 50/209 li=-1  avg 4.4s
+30:06.671  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0050.png'
+[kiln] render seconds 4.3 -> /Users/mavensix/kiln-blender/frames/f0050.png
+[kiln] seq 51/209 li=-1  avg 4.4s
+30:10.760  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0051.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0051.png
+[kiln] seq 52/209 li=-1  avg 4.4s
+30:14.582  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0052.png'
+[kiln] render seconds 3.8 -> /Users/mavensix/kiln-blender/frames/f0052.png
+[kiln] seq 53/209 li=-1  avg 4.4s
+30:18.668  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0053.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0053.png
+[kiln] seq 54/209 li=-1  avg 4.4s
+30:22.598  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0054.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames/f0054.png
+[kiln] seq 55/209 li=-1  avg 4.4s
+30:27.419  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0055.png'
+[kiln] render seconds 4.7 -> /Users/mavensix/kiln-blender/frames/f0055.png
+[kiln] seq 56/209 li=-1  avg 4.4s
+30:30.896  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0056.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0056.png
+[kiln] seq 57/209 li=-1  avg 4.4s
+30:34.814  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0057.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames/f0057.png
+[kiln] seq 58/209 li=-1  avg 4.4s
+30:38.705  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0058.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames/f0058.png
+[kiln] seq 59/209 li=-1  avg 4.4s
+30:42.018  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0059.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0059.png
+[kiln] seq 60/209 li=-1  avg 4.3s
+30:46.494  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0060.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames/f0060.png
+[kiln] seq 61/209 li=-1  avg 4.3s
+30:49.801  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0061.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0061.png
+[kiln] seq 62/209 li=-1  avg 4.3s
+30:53.038  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0062.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0062.png
+[kiln] seq 63/209 li=-1  avg 4.3s
+30:56.131  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0063.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0063.png
+[kiln] seq 64/209 li=-1  avg 4.3s
+30:59.117  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0064.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0064.png
+[kiln] seq 65/209 li=-1  avg 4.3s
+31:02.213  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0065.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0065.png
+[kiln] seq 66/209 li=-1  avg 4.2s
+31:05.419  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0066.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0066.png
+[kiln] seq 67/209 li=-1  avg 4.2s
+31:08.366  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0067.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0067.png
+[kiln] seq 68/209 li=-1  avg 4.2s
+31:11.333  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0068.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0068.png
+[kiln] seq 69/209 li=-1  avg 4.2s
+31:14.445  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0069.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0069.png
+[kiln] seq 70/209 li=-1  avg 4.2s
+31:17.486  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0070.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0070.png
+[kiln] seq 71/209 li=-1  avg 4.2s
+31:21.450  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0071.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0071.png
+[kiln] seq 72/209 li=-1  avg 4.2s
+31:24.587  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0072.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0072.png
+[kiln] seq 73/209 li=-1  avg 4.1s
+31:27.665  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0073.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0073.png
+[kiln] seq 74/209 li=-1  avg 4.1s
+31:30.671  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0074.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0074.png
+[kiln] seq 75/209 li=-1  avg 4.1s
+31:33.656  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0075.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0075.png
+[kiln] seq 76/209 li=-1  avg 4.1s
+31:36.581  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0076.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0076.png
+[kiln] seq 77/209 li=-1  avg 4.1s
+31:39.605  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0077.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0077.png
+[kiln] seq 78/209 li=-1  avg 4.1s
+31:43.238  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0078.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames/f0078.png
+[kiln] seq 79/209 li=-1  avg 4.1s
+31:47.444  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0079.png'
+[kiln] render seconds 4.0 -> /Users/mavensix/kiln-blender/frames/f0079.png
+[kiln] seq 80/209 li=-1  avg 4.1s
+31:51.336  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0080.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames/f0080.png
+[kiln] seq 81/209 li=-1  avg 4.1s
+31:54.549  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0081.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0081.png
+[kiln] seq 82/209 li=-1  avg 4.0s
+31:57.852  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0082.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0082.png
+[kiln] seq 83/209 li=-1  avg 4.0s
+32:02.176  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0083.png'
+[kiln] render seconds 4.2 -> /Users/mavensix/kiln-blender/frames/f0083.png
+[kiln] seq 84/209 li=-1  avg 4.0s
+32:07.398  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0084.png'
+[kiln] render seconds 5.2 -> /Users/mavensix/kiln-blender/frames/f0084.png
+[kiln] seq 85/209 li=-1  avg 4.1s
+32:11.179  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0085.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames/f0085.png
+[kiln] seq 86/209 li=-1  avg 4.0s
+32:14.600  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0086.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0086.png
+[kiln] seq 87/209 li=-1  avg 4.0s
+32:17.940  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0087.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0087.png
+[kiln] seq 88/209 li=-1  avg 4.0s
+32:21.128  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0088.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0088.png
+[kiln] seq 89/209 li=-1  avg 4.0s
+32:24.638  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0089.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0089.png
+[kiln] seq 90/209 li=-1  avg 4.0s
+32:27.855  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0090.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0090.png
+[kiln] seq 91/209 li=-1  avg 4.0s
+32:30.887  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0091.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0091.png
+[kiln] seq 92/209 li=-1  avg 4.0s
+32:33.948  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0092.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0092.png
+[kiln] seq 93/209 li=-1  avg 4.0s
+32:37.875  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0093.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames/f0093.png
+[kiln] seq 94/209 li=-1  avg 4.0s
+32:41.728  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0094.png'
+[kiln] render seconds 3.8 -> /Users/mavensix/kiln-blender/frames/f0094.png
+[kiln] seq 95/209 li=-1  avg 4.0s
+32:44.820  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0095.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0095.png
+[kiln] seq 96/209 li=-1  avg 4.0s
+32:48.067  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0096.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0096.png
+[kiln] seq 97/209 li=-1  avg 4.0s
+32:52.228  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0097.png'
+[kiln] render seconds 4.1 -> /Users/mavensix/kiln-blender/frames/f0097.png
+[kiln] seq 98/209 li=-1  avg 4.0s
+32:55.823  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0098.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames/f0098.png
+[kiln] seq 99/209 li=-1  avg 4.0s
+32:58.930  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0099.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0099.png
+[kiln] seq 100/209 li=-1  avg 4.0s
+33:02.082  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0100.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0100.png
+[kiln] seq 101/209 li=-1  avg 3.9s
+33:05.155  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0101.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0101.png
+[kiln] seq 102/209 li=-1  avg 3.9s
+33:08.087  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0102.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0102.png
+[kiln] seq 103/209 li=-1  avg 3.9s
+33:11.168  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0103.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0103.png
+[kiln] seq 104/209 li=-1  avg 3.9s
+33:14.463  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0104.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0104.png
+[kiln] seq 105/209 li=0  avg 3.9s
+33:17.472  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0105.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0105.png
+[kiln] seq 106/209 li=0  avg 3.9s
+33:20.462  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0106.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0106.png
+[kiln] seq 107/209 li=0  avg 3.9s
+33:23.472  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0107.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0107.png
+[kiln] seq 108/209 li=0  avg 3.9s
+33:26.481  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0108.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0108.png
+[kiln] seq 109/209 li=0  avg 3.9s
+33:29.570  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0109.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0109.png
+[kiln] seq 110/209 li=1  avg 3.9s
+33:32.528  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0110.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0110.png
+[kiln] seq 111/209 li=1  avg 3.9s
+33:35.694  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0111.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0111.png
+[kiln] seq 112/209 li=1  avg 3.9s
+33:38.823  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0112.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0112.png
+[kiln] seq 113/209 li=1  avg 3.8s
+33:42.183  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0113.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0113.png
+[kiln] seq 114/209 li=2  avg 3.8s
+33:45.219  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0114.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0114.png
+[kiln] seq 115/209 li=2  avg 3.8s
+33:48.479  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0115.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0115.png
+[kiln] seq 116/209 li=2  avg 3.8s
+33:51.592  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0116.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0116.png
+[kiln] seq 117/209 li=2  avg 3.8s
+33:54.791  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0117.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0117.png
+[kiln] seq 118/209 li=2  avg 3.8s
+33:58.115  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0118.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0118.png
+[kiln] seq 119/209 li=3  avg 3.8s
+34:01.466  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0119.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0119.png
+[kiln] seq 120/209 li=3  avg 3.8s
+34:05.022  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0120.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames/f0120.png
+[kiln] seq 121/209 li=3  avg 3.8s
+34:08.462  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0121.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0121.png
+[kiln] seq 122/209 li=3  avg 3.8s
+34:12.794  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0122.png'
+[kiln] render seconds 4.3 -> /Users/mavensix/kiln-blender/frames/f0122.png
+[kiln] seq 123/209 li=4  avg 3.8s
+34:16.168  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0123.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0123.png
+[kiln] seq 124/209 li=4  avg 3.8s
+34:19.494  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0124.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0124.png
+[kiln] seq 125/209 li=4  avg 3.8s
+34:22.803  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0125.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0125.png
+[kiln] seq 126/209 li=4  avg 3.8s
+34:26.112  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0126.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0126.png
+[kiln] seq 127/209 li=4  avg 3.8s
+34:29.663  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0127.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames/f0127.png
+[kiln] seq 128/209 li=5  avg 3.8s
+34:32.969  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0128.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0128.png
+[kiln] seq 129/209 li=5  avg 3.8s
+34:36.228  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0129.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0129.png
+[kiln] seq 130/209 li=5  avg 3.8s
+34:39.426  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0130.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0130.png
+[kiln] seq 131/209 li=5  avg 3.8s
+34:42.749  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0131.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0131.png
+[kiln] seq 132/209 li=6  avg 3.8s
+34:45.906  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0132.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0132.png
+[kiln] seq 133/209 li=6  avg 3.8s
+34:49.225  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0133.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0133.png
+[kiln] seq 134/209 li=6  avg 3.8s
+34:52.444  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0134.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0134.png
+[kiln] seq 135/209 li=6  avg 3.8s
+34:55.534  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0135.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0135.png
+[kiln] seq 136/209 li=6  avg 3.8s
+34:58.743  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0136.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0136.png
+[kiln] seq 137/209 li=7  avg 3.8s
+35:02.634  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0137.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames/f0137.png
+[kiln] seq 138/209 li=7  avg 3.8s
+35:05.897  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0138.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0138.png
+[kiln] seq 139/209 li=7  avg 3.7s
+35:09.208  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0139.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0139.png
+[kiln] seq 140/209 li=7  avg 3.7s
+35:13.013  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0140.png'
+[kiln] render seconds 3.8 -> /Users/mavensix/kiln-blender/frames/f0140.png
+[kiln] seq 141/209 li=8  avg 3.7s
+35:16.433  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0141.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0141.png
+[kiln] seq 142/209 li=8  avg 3.7s
+35:19.644  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0142.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0142.png
+[kiln] seq 143/209 li=8  avg 3.7s
+35:22.889  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0143.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0143.png
+[kiln] seq 144/209 li=8  avg 3.7s
+35:26.017  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0144.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0144.png
+[kiln] seq 145/209 li=8  avg 3.7s
+35:29.205  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0145.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0145.png
+[kiln] seq 146/209 li=9  avg 3.7s
+35:32.416  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0146.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0146.png
+[kiln] seq 147/209 li=9  avg 3.7s
+35:35.738  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0147.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0147.png
+[kiln] seq 148/209 li=9  avg 3.7s
+35:38.950  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0148.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0148.png
+[kiln] seq 149/209 li=9  avg 3.7s
+35:42.186  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0149.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0149.png
+[kiln] seq 150/209 li=10  avg 3.7s
+35:45.350  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0150.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0150.png
+[kiln] seq 151/209 li=10  avg 3.7s
+35:48.459  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0151.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0151.png
+[kiln] seq 152/209 li=10  avg 3.7s
+35:51.585  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0152.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0152.png
+[kiln] seq 153/209 li=10  avg 3.7s
+35:54.740  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0153.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0153.png
+[kiln] seq 154/209 li=10  avg 3.7s
+35:57.817  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0154.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0154.png
+[kiln] seq 155/209 li=11  avg 3.7s
+36:00.920  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0155.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0155.png
+[kiln] seq 156/209 li=11  avg 3.7s
+36:04.024  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0156.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0156.png
+[kiln] seq 157/209 li=11  avg 3.7s
+36:07.106  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0157.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0157.png
+[kiln] seq 158/209 li=11  avg 3.7s
+36:10.258  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0158.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0158.png
+[kiln] seq 159/209 li=12  avg 3.7s
+36:13.452  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0159.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0159.png
+[kiln] seq 160/209 li=12  avg 3.7s
+36:16.556  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0160.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0160.png
+[kiln] seq 161/209 li=12  avg 3.7s
+36:19.800  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0161.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0161.png
+[kiln] seq 162/209 li=12  avg 3.7s
+36:22.993  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0162.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0162.png
+[kiln] seq 163/209 li=12  avg 3.7s
+36:26.294  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0163.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0163.png
+[kiln] seq 164/209 li=-1  avg 3.7s
+36:29.470  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0164.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0164.png
+[kiln] seq 165/209 li=-1  avg 3.7s
+36:32.582  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0165.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0165.png
+[kiln] seq 166/209 li=-1  avg 3.7s
+36:35.738  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0166.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0166.png
+[kiln] seq 167/209 li=-1  avg 3.7s
+36:38.854  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0167.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0167.png
+[kiln] seq 168/209 li=-1  avg 3.6s
+36:41.934  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0168.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0168.png
+[kiln] seq 169/209 li=-1  avg 3.6s
+36:45.113  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0169.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0169.png
+[kiln] seq 170/209 li=-1  avg 3.6s
+36:48.279  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0170.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0170.png
+[kiln] seq 171/209 li=-1  avg 3.6s
+36:51.520  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0171.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0171.png
+[kiln] seq 172/209 li=-1  avg 3.6s
+36:54.563  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0172.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0172.png
+[kiln] seq 173/209 li=-1  avg 3.6s
+36:57.594  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0173.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0173.png
+[kiln] seq 174/209 li=-1  avg 3.6s
+37:00.538  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0174.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0174.png
+[kiln] seq 175/209 li=-1  avg 3.6s
+37:03.564  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0175.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0175.png
+[kiln] seq 176/209 li=-1  avg 3.6s
+37:06.673  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0176.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0176.png
+[kiln] seq 177/209 li=-1  avg 3.6s
+37:09.697  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0177.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0177.png
+[kiln] seq 178/209 li=-1  avg 3.6s
+37:12.683  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0178.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0178.png
+[kiln] seq 179/209 li=-1  avg 3.6s
+37:15.610  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0179.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0179.png
+[kiln] seq 180/209 li=-1  avg 3.6s
+37:18.465  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0180.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames/f0180.png
+[kiln] seq 181/209 li=-1  avg 3.6s
+37:21.259  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0181.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames/f0181.png
+[kiln] seq 182/209 li=-1  avg 3.6s
+37:23.904  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0182.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames/f0182.png
+[kiln] seq 183/209 li=-1  avg 3.6s
+37:26.660  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0183.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames/f0183.png
+[kiln] seq 184/209 li=-1  avg 3.6s
+37:29.508  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0184.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames/f0184.png
+[kiln] seq 185/209 li=-1  avg 3.6s
+37:32.130  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0185.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames/f0185.png
+[kiln] seq 186/209 li=-1  avg 3.6s
+37:34.980  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0186.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames/f0186.png
+[kiln] seq 187/209 li=-1  avg 3.6s
+37:37.738  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0187.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames/f0187.png
+[kiln] seq 188/209 li=-1  avg 3.6s
+37:40.539  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0188.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames/f0188.png
+[kiln] seq 189/209 li=-1  avg 3.6s
+37:43.455  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0189.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0189.png
+[kiln] seq 190/209 li=-1  avg 3.6s
+37:46.343  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0190.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0190.png
+[kiln] seq 191/209 li=-1  avg 3.6s
+37:49.131  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0191.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames/f0191.png
+[kiln] seq 192/209 li=-1  avg 3.6s
+37:52.061  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0192.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0192.png
+[kiln] seq 193/209 li=-1  avg 3.6s
+37:55.017  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0193.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames/f0193.png
+[kiln] seq 194/209 li=-1  avg 3.6s
+37:57.991  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0194.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames/f0194.png
+[kiln] seq 195/209 li=-1  avg 3.5s
+38:01.182  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0195.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0195.png
+[kiln] seq 196/209 li=-1  avg 3.5s
+38:04.297  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0196.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0196.png
+[kiln] seq 197/209 li=-1  avg 3.5s
+38:07.482  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0197.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0197.png
+[kiln] seq 198/209 li=-1  avg 3.5s
+38:10.754  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0198.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0198.png
+[kiln] seq 199/209 li=-1  avg 3.5s
+38:13.961  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0199.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames/f0199.png
+[kiln] seq 200/209 li=-1  avg 3.5s
+38:17.340  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0200.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0200.png
+[kiln] seq 201/209 li=-1  avg 3.5s
+38:20.633  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0201.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0201.png
+[kiln] seq 202/209 li=-1  avg 3.5s
+38:23.999  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0202.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0202.png
+[kiln] seq 203/209 li=-1  avg 3.5s
+38:27.305  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0203.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0203.png
+[kiln] seq 204/209 li=-1  avg 3.5s
+38:30.703  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0204.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0204.png
+[kiln] seq 205/209 li=-1  avg 3.5s
+38:33.977  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0205.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0205.png
+[kiln] seq 206/209 li=-1  avg 3.5s
+38:37.285  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0206.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames/f0206.png
+[kiln] seq 207/209 li=-1  avg 3.5s
+38:40.690  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0207.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames/f0207.png
+[kiln] seq 208/209 li=-1  avg 3.5s
+38:43.849  render           | Saved: '/Users/mavensix/kiln-blender/frames/f0208.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames/f0208.png
+[kiln] seq 209/209 li=-1  avg 3.5s
+[kiln] job20 finished frames=209 total_render_s=737
+[srv] done 20_seq.py 748.9s
+[srv] job 21_test.py
+44:03.631  render           | Saved: '/Users/mavensix/kiln-blender/out_Y_keysA.png'
+[kiln] render seconds 4.2 -> /Users/mavensix/kiln-blender/out_Y_keysA.png
+44:04.613  render           | Saved: '/Users/mavensix/kiln-blender/out_Y_keysB.png'
+[kiln] render seconds 0.9 -> /Users/mavensix/kiln-blender/out_Y_keysB.png
+44:05.280  render           | Saved: '/Users/mavensix/kiln-blender/out_Y_ruggedC.png'
+[kiln] render seconds 0.7 -> /Users/mavensix/kiln-blender/out_Y_ruggedC.png
+44:05.979  render           | Saved: '/Users/mavensix/kiln-blender/out_Y_ruggedD.png'
+[kiln] render seconds 0.7 -> /Users/mavensix/kiln-blender/out_Y_ruggedD.png
+[kiln] job21 test finished
+[srv] done 21_test.py 6.8s
+[srv] job 22_seq_v2.py
+[kiln] seq frames 209 anchors [0, 22, 44, 62, 102, 162, 186, 208]
+[kiln] seq pass1 3.4s
+44:50.083  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0023.png'
+[kiln] render seconds 4.7 -> /Users/mavensix/kiln-blender/frames_v2/f0023.png
+[kiln] seq 24/209 li=-1  avg 4.7s
+44:53.225  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0024.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0024.png
+[kiln] seq 25/209 li=-1  avg 3.9s
+44:56.437  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0025.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0025.png
+[kiln] seq 26/209 li=-1  avg 3.7s
+44:59.790  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0026.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames_v2/f0026.png
+[kiln] seq 27/209 li=-1  avg 3.6s
+45:03.338  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0027.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames_v2/f0027.png
+[kiln] seq 28/209 li=-1  avg 3.6s
+45:07.088  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0028.png'
+[kiln] render seconds 3.7 -> /Users/mavensix/kiln-blender/frames_v2/f0028.png
+[kiln] seq 29/209 li=-1  avg 3.6s
+45:10.979  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0029.png'
+[kiln] render seconds 3.9 -> /Users/mavensix/kiln-blender/frames_v2/f0029.png
+[kiln] seq 30/209 li=-1  avg 3.6s
+45:14.000  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0030.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0030.png
+[kiln] seq 31/209 li=-1  avg 3.6s
+45:17.058  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0031.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0031.png
+[kiln] seq 32/209 li=-1  avg 3.5s
+45:20.317  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0032.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0032.png
+[kiln] seq 33/209 li=-1  avg 3.5s
+45:23.412  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0033.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0033.png
+[kiln] seq 34/209 li=-1  avg 3.4s
+45:26.629  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0034.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0034.png
+[kiln] seq 35/209 li=-1  avg 3.4s
+45:30.015  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0035.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames_v2/f0035.png
+[kiln] seq 36/209 li=-1  avg 3.4s
+45:33.376  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0036.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames_v2/f0036.png
+[kiln] seq 37/209 li=-1  avg 3.4s
+45:36.695  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0037.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames_v2/f0037.png
+[kiln] seq 38/209 li=-1  avg 3.4s
+45:40.145  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0038.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames_v2/f0038.png
+[kiln] seq 39/209 li=-1  avg 3.4s
+45:43.580  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0039.png'
+[kiln] render seconds 3.4 -> /Users/mavensix/kiln-blender/frames_v2/f0039.png
+[kiln] seq 40/209 li=-1  avg 3.4s
+45:48.129  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0040.png'
+[kiln] render seconds 4.5 -> /Users/mavensix/kiln-blender/frames_v2/f0040.png
+[kiln] seq 41/209 li=-1  avg 3.5s
+45:52.569  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0041.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames_v2/f0041.png
+[kiln] seq 42/209 li=-1  avg 3.5s
+45:56.996  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0042.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames_v2/f0042.png
+[kiln] seq 43/209 li=-1  avg 3.6s
+46:01.469  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0043.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames_v2/f0043.png
+[kiln] seq 44/209 li=-1  avg 3.6s
+46:06.006  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0044.png'
+[kiln] render seconds 4.5 -> /Users/mavensix/kiln-blender/frames_v2/f0044.png
+[kiln] seq 45/209 li=-1  avg 3.6s
+46:10.545  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0045.png'
+[kiln] render seconds 4.5 -> /Users/mavensix/kiln-blender/frames_v2/f0045.png
+[kiln] seq 46/209 li=-1  avg 3.7s
+46:14.930  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0046.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames_v2/f0046.png
+[kiln] seq 47/209 li=-1  avg 3.7s
+46:19.316  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0047.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames_v2/f0047.png
+[kiln] seq 48/209 li=-1  avg 3.7s
+46:23.708  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0048.png'
+[kiln] render seconds 4.4 -> /Users/mavensix/kiln-blender/frames_v2/f0048.png
+[kiln] seq 49/209 li=-1  avg 3.8s
+46:27.067  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0049.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames_v2/f0049.png
+[kiln] seq 50/209 li=-1  avg 3.7s
+46:30.311  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0050.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0050.png
+[kiln] seq 51/209 li=-1  avg 3.7s
+46:33.466  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0051.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0051.png
+[kiln] seq 52/209 li=-1  avg 3.7s
+46:37.294  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0052.png'
+[kiln] render seconds 3.8 -> /Users/mavensix/kiln-blender/frames_v2/f0052.png
+[kiln] seq 53/209 li=-1  avg 3.7s
+46:40.937  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0053.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames_v2/f0053.png
+[kiln] seq 54/209 li=-1  avg 3.7s
+46:44.436  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0054.png'
+[kiln] render seconds 3.5 -> /Users/mavensix/kiln-blender/frames_v2/f0054.png
+[kiln] seq 55/209 li=-1  avg 3.7s
+46:47.755  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0055.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames_v2/f0055.png
+[kiln] seq 56/209 li=-1  avg 3.7s
+46:51.327  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0056.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames_v2/f0056.png
+[kiln] seq 57/209 li=-1  avg 3.7s
+46:54.976  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0057.png'
+[kiln] render seconds 3.6 -> /Users/mavensix/kiln-blender/frames_v2/f0057.png
+[kiln] seq 58/209 li=-1  avg 3.7s
+46:57.692  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0058.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames_v2/f0058.png
+[kiln] seq 59/209 li=-1  avg 3.7s
+47:00.289  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0059.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0059.png
+[kiln] seq 60/209 li=-1  avg 3.6s
+47:03.386  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0060.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0060.png
+[kiln] seq 61/209 li=-1  avg 3.6s
+47:06.006  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0061.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0061.png
+[kiln] seq 62/209 li=-1  avg 3.6s
+47:08.619  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0163.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0163.png
+[kiln] seq 164/209 li=-1  avg 3.6s
+47:11.273  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0164.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0164.png
+[kiln] seq 165/209 li=-1  avg 3.5s
+47:14.046  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0165.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames_v2/f0165.png
+[kiln] seq 166/209 li=-1  avg 3.5s
+47:16.766  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0166.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames_v2/f0166.png
+[kiln] seq 167/209 li=-1  avg 3.5s
+47:19.413  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0167.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0167.png
+[kiln] seq 168/209 li=-1  avg 3.5s
+47:22.117  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0168.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames_v2/f0168.png
+[kiln] seq 169/209 li=-1  avg 3.5s
+47:24.769  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0169.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0169.png
+[kiln] seq 170/209 li=-1  avg 3.4s
+47:27.399  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0170.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0170.png
+[kiln] seq 171/209 li=-1  avg 3.4s
+47:29.953  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0171.png'
+[kiln] render seconds 2.5 -> /Users/mavensix/kiln-blender/frames_v2/f0171.png
+[kiln] seq 172/209 li=-1  avg 3.4s
+47:32.714  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0172.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames_v2/f0172.png
+[kiln] seq 173/209 li=-1  avg 3.4s
+47:35.412  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0173.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames_v2/f0173.png
+[kiln] seq 174/209 li=-1  avg 3.4s
+47:37.916  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0174.png'
+[kiln] render seconds 2.5 -> /Users/mavensix/kiln-blender/frames_v2/f0174.png
+[kiln] seq 175/209 li=-1  avg 3.4s
+47:40.421  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0175.png'
+[kiln] render seconds 2.5 -> /Users/mavensix/kiln-blender/frames_v2/f0175.png
+[kiln] seq 176/209 li=-1  avg 3.3s
+47:43.480  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0176.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0176.png
+[kiln] seq 177/209 li=-1  avg 3.3s
+47:46.582  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0177.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0177.png
+[kiln] seq 178/209 li=-1  avg 3.3s
+47:49.395  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0178.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames_v2/f0178.png
+[kiln] seq 179/209 li=-1  avg 3.3s
+47:52.233  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0179.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames_v2/f0179.png
+[kiln] seq 180/209 li=-1  avg 3.3s
+47:55.027  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0180.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames_v2/f0180.png
+[kiln] seq 181/209 li=-1  avg 3.3s
+47:57.864  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0181.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames_v2/f0181.png
+[kiln] seq 182/209 li=-1  avg 3.3s
+48:01.119  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0182.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0182.png
+[kiln] seq 183/209 li=-1  avg 3.3s
+48:04.278  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0183.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0183.png
+[kiln] seq 184/209 li=-1  avg 3.3s
+48:07.167  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0184.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames_v2/f0184.png
+[kiln] seq 185/209 li=-1  avg 3.3s
+48:09.994  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0185.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames_v2/f0185.png
+[kiln] seq 186/209 li=-1  avg 3.3s
+48:12.792  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0186.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames_v2/f0186.png
+[kiln] seq 187/209 li=-1  avg 3.3s
+48:15.420  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0187.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0187.png
+[kiln] seq 188/209 li=-1  avg 3.3s
+48:18.053  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0188.png'
+[kiln] render seconds 2.6 -> /Users/mavensix/kiln-blender/frames_v2/f0188.png
+[kiln] seq 189/209 li=-1  avg 3.2s
+48:20.827  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0189.png'
+[kiln] render seconds 2.8 -> /Users/mavensix/kiln-blender/frames_v2/f0189.png
+[kiln] seq 190/209 li=-1  avg 3.2s
+48:23.523  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0190.png'
+[kiln] render seconds 2.7 -> /Users/mavensix/kiln-blender/frames_v2/f0190.png
+[kiln] seq 191/209 li=-1  avg 3.2s
+48:26.579  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0191.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0191.png
+[kiln] seq 192/209 li=-1  avg 3.2s
+48:29.588  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0192.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0192.png
+[kiln] seq 193/209 li=-1  avg 3.2s
+48:32.566  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0193.png'
+[kiln] render seconds 2.9 -> /Users/mavensix/kiln-blender/frames_v2/f0193.png
+[kiln] seq 194/209 li=-1  avg 3.2s
+48:35.630  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0194.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0194.png
+[kiln] seq 195/209 li=-1  avg 3.2s
+48:38.662  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0195.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0195.png
+[kiln] seq 196/209 li=-1  avg 3.2s
+48:41.733  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0196.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0196.png
+[kiln] seq 197/209 li=-1  avg 3.2s
+48:44.776  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0197.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0197.png
+[kiln] seq 198/209 li=-1  avg 3.2s
+48:47.979  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0198.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0198.png
+[kiln] seq 199/209 li=-1  avg 3.2s
+48:51.241  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0199.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0199.png
+[kiln] seq 200/209 li=-1  avg 3.2s
+48:54.392  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0200.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0200.png
+[kiln] seq 201/209 li=-1  avg 3.2s
+48:57.518  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0201.png'
+[kiln] render seconds 3.1 -> /Users/mavensix/kiln-blender/frames_v2/f0201.png
+[kiln] seq 202/209 li=-1  avg 3.2s
+49:00.575  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0202.png'
+[kiln] render seconds 3.0 -> /Users/mavensix/kiln-blender/frames_v2/f0202.png
+[kiln] seq 203/209 li=-1  avg 3.2s
+49:03.766  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0203.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0203.png
+[kiln] seq 204/209 li=-1  avg 3.2s
+49:06.972  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0204.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0204.png
+[kiln] seq 205/209 li=-1  avg 3.2s
+49:10.327  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0205.png'
+[kiln] render seconds 3.3 -> /Users/mavensix/kiln-blender/frames_v2/f0205.png
+[kiln] seq 206/209 li=-1  avg 3.2s
+49:13.570  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0206.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0206.png
+[kiln] seq 207/209 li=-1  avg 3.2s
+49:16.773  render           | Saved: '/Users/mavensix/kiln-blender/frames_v2/f0207.png'
+[kiln] render seconds 3.2 -> /Users/mavensix/kiln-blender/frames_v2/f0207.png
+[kiln] seq 208/209 li=-1  avg 3.2s
+[kiln] job22 finished frames=84 total_render_s=269
+[srv] done 22_seq_v2.py 274.9s

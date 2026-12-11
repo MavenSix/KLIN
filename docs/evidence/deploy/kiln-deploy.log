@@ -1,0 +1,33 @@
+Vercel CLI 59.1.4 (Node.js 26.8.1)
+Loading teams…
+
+  Directory       ~/kiln-blender/kiln-fc1-blender
+
+Searching for existing projects…
+
+  No framework detected. Default Project Settings:
+  Build Command: `npm run vercel-build` or `npm run build`
+  Development Command: None
+  Install Command: `yarn install`, `pnpm install`, `npm install`, or `bun install`
+  Output Directory: `public` if it exists, or `.`
+
+✓ Created         brandlessons-projects/kiln-fc1-blender
+Deploying brandlessons-projects/kiln-fc1-blender
+Uploading [--------------------] (0.0B/10.9MB)
+Uploading [=====---------------] (2.7MB/10.9MB)
+Uploading [==========----------] (5.5MB/10.9MB)
+Uploading [===============-----] (8.2MB/10.9MB)
+Uploading [====================] (10.9MB/10.9MB)
+  Inspect         https://vercel.com/brandlessons-projects/kiln-fc1-blender/25uknSHMSyuvw5Bp9uPZTDjNuFL7
+  Production      https://kiln-fc1-blender-lje1x045o-brandlessons-projects.vercel.app
+https://kiln-fc1-blender-lje1x045o-brandlessons-projects.vercel.appBuilding…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 7 GB
+Retrieving list of deployment files...
+Previous build caches not available.
+[2K[1A[2K[G  Production      https://kiln-fc1-blender-lje1x045o-brandlessons-projects.vercel.app
+Completing…
+▲ Aliased         https://kiln-fc1-blender.vercel.app
+
+✓ Ready in 10s

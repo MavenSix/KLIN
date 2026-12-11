@@ -1,0 +1,2 @@
+keys       worst 5.27:1 pass need 4.5 "Six rows at a 1.1 cm pitch. "
+rugged     worst 8.83:1 pass need 4.5 "They come from the look of t"

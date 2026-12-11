@@ -1,0 +1,8 @@
+hero       worst 8.98:1 pass need 4.5 "A portable with a gas plasma"
+screen     worst 6.87:1 pass need 4.5 "The text on the screen is in"
+keys       worst 6.63:1 pass need 4.5 "Six rows at a 1.1 cm pitch. "
+layer:0    worst 8.13:1 pass need 4.5 "03 Teardown"
+layer:6    worst 8.13:1 pass need 4.5 "03 Teardown"
+layer:12   worst 8.13:1 pass need 4.5 "03 Teardown"
+rugged     worst 8.91:1 pass need 4.5 "They come from the look of t"
+spec       worst 8.08:1 pass need 4.5 "Undefined"

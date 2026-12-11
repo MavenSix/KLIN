@@ -1,0 +1,8 @@
+hero       worst 8.98:1 pass need 4.5 "Concept render. Field comput"
+screen     worst 6.75:1 pass need 4.5 "The text on the screen is in"
+keys       worst 8.79:1 pass need 4.5 "The deck is a cream plastic "
+layer:0    worst 8.13:1 pass need 4.5 "03 Teardown"
+layer:6    worst 8.13:1 pass need 4.5 "Hinge"
+layer:12   worst 8.13:1 pass need 4.5 "13"
+rugged     worst 8.90:1 pass need 4.5 "They come from the look of t"
+spec       worst 8.08:1 pass need 4.5 "Undefined"

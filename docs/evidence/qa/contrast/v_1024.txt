@@ -1,0 +1,6 @@
+hero       worst 8.99:1 pass need 4.5 "Concept render. Field comput"
+screen     worst 8.99:1 pass need 4.5 "01 Screen"
+keys       worst 8.99:1 pass need 4.5 "02 Keys"
+layer:6    worst 8.13:1 pass need 4.5 "03 Teardown"
+rugged     worst 8.99:1 pass need 4.5 "04 Rugged"
+spec       worst 8.13:1 pass need 4.5 "Measured from the 3D model"
